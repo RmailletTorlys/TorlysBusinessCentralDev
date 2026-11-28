@@ -59,10 +59,14 @@ page 50560 TlyItemAvailability
                 Editable = false;
             }
 
-            part(TlyItemAvailabilitySubform; TlyItemAvailabilitySubform)
+            group(ItemAvailability)
             {
-                ApplicationArea = All;
-                Editable = false;
+                Caption = 'Item Availability';
+                part(TlyItemAvailabilitySubform; TlyItemAvailabilitySubform)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
             }
 
             group(TSSAvailability)
@@ -73,15 +77,18 @@ page 50560 TlyItemAvailability
                     ApplicationArea = All;
                     Enabled = true;
                     SubPageLink = "No." = field("No.");
-                    // UpdatePropagation = Both;
                     Editable = false;
                 }
             }
 
-            part(TlyItemStatsSubform; TlyItemStatsSubform)
+            group(SalesPurchasesStats)
             {
-                ApplicationArea = All;
-                Editable = false;
+                Caption = 'Sales & Purchases Stats';
+                part(TlyItemStatsSubform; TlyItemStatsSubform)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
             }
 
             group(PricingCA)

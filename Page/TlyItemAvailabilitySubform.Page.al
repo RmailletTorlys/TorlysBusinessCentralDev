@@ -211,27 +211,27 @@ page 50561 TlyItemAvailabilitySubform
         end;
     end;
 
-    procedure CalcQuantityLinkedTO(): Decimal
-    var
-        SalesLine: Record "Sales Line";
-    begin
-        SalesLine.Reset();
-        SalesLine.SetRange("No.", Item."No.");
-        SalesLine.SetRange("Location Code", Rec.Code);
-        SalesLine.SetFilter("Linked Transfer Order No.", '<>%1', ' ');
-        SalesLine.CalcSums(Quantity);
-        exit(SalesLine."Quantity");
-    end;
+    // procedure CalcQuantityLinkedTO(): Decimal
+    // var
+    //     SalesLine: Record "Sales Line";
+    // begin
+    //     SalesLine.Reset();
+    //     SalesLine.SetRange("No.", Item."No.");
+    //     SalesLine.SetRange("Location Code", Rec.Code);
+    //     SalesLine.SetFilter("Linked Transfer Order No.", '<>%1', ' ');
+    //     SalesLine.CalcSums(Quantity);
+    //     exit(SalesLine."Quantity");
+    // end;
 
-    procedure CalcQuantityLinkedPO(): Decimal
-    var
-        SalesLine: Record "Sales Line";
-    begin
-        SalesLine.Reset();
-        SalesLine.SetRange("No.", Item."No.");
-        SalesLine.SetRange("Location Code", Rec.Code);
-        SalesLine.SetFilter("Linked Purchase Order No.", '<>%1', ' ');
-        SalesLine.CalcSums(Quantity);
-        exit(SalesLine."Quantity");
-    end;
+    // procedure CalcQuantityLinkedPO(): Decimal
+    // var
+    //     SalesLine: Record "Sales Line";
+    // begin
+    //     SalesLine.Reset();
+    //     SalesLine.SetRange("No.", Item."No.");
+    //     SalesLine.SetRange("Location Code", Rec.Code);
+    //     SalesLine.SetFilter("Linked Purchase Order No.", '<>%1', ' ');
+    //     SalesLine.CalcSums(Quantity);
+    //     exit(SalesLine."Quantity");
+    // end;
 }

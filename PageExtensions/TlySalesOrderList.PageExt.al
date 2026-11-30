@@ -128,9 +128,18 @@ pageextension 59305 TlySalesOrderList extends "Sales Order List"
                 Visible = true;
                 Editable = false;
             }
+
+            field("BOL No."; Rec."BOL No.")
+            {
+                Caption = 'BOL No.';
+                ToolTip = 'BOL No.';
+                ApplicationArea = All;
+                Visible = true;
+                Editable = false;
+            }
         }
 
-        moveafter("Order Comment"; "Shipping Agent Code", "Payment Terms Code")
+        moveafter("BOL No."; "Shipping Agent Code", "Payment Terms Code")
 
         addafter("Payment Terms Code")
         {

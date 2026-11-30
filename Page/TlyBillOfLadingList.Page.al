@@ -72,6 +72,21 @@ page 51001 TlyBillOfLadingList
                     ToolTip = 'Specifies the code of the carrier.';
                     Caption = 'Shipping Agent Code';
                 }
+
+                field("Ship-to City"; Rec."Ship-to City")
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Ship-to City';
+                    Caption = 'Ship-to City';
+                }
+
+                field("Ship-to County"; Rec."Ship-to County")
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Ship-to County';
+                    Caption = 'Ship-to County';
+                }
+
                 field("Package Tracking No."; Rec."Package Tracking No.")
                 {
                     ApplicationArea = Basic, Suite;

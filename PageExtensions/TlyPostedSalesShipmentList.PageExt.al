@@ -119,9 +119,18 @@ pageextension 50142 TlyPostedSalesShipmentList extends "Posted Sales Shipments"
                 Visible = true;
                 Editable = false;
             }
+
+            field("BOL No."; Rec."BOL No.")
+            {
+                Caption = 'BOL No.';
+                ToolTip = 'BOL No.';
+                ApplicationArea = All;
+                Visible = true;
+                Editable = false;
+            }
         }
 
-        addafter("Order Comment")
+        addafter("BOL No.")
         {
             field("Created By"; LookupUserId.UserId(Rec."SystemCreatedBy"))
             {

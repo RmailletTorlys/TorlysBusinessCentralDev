@@ -492,8 +492,8 @@ page 51002 TlyBillOfLading
                 trigger OnAction()
                 var
                 begin
-                    BOLPrintPostChecks.BOLChecks(Rec); //TLY-SD - 11/26/2026 - move from here to CU
-                    // TorlysDocPrint.PrintBillOfLading(Rec); //TLY-SD - 11/26/2026 - move from here to CU
+                    BOLPrintPostChecks.BOLChecks(Rec);
+                    TorlysDocPrint.PrintBillOfLading(Rec);
                 end;
             }
             // action(PostBOL)

@@ -257,6 +257,29 @@ pageextension 50138 TlyPostedPurchInv extends "Posted Purchase Invoice"
             Importance = Standard;
         }
     }
+
+    actions
+    {
+        addlast(Category_Category5)
+        {
+            actionref(ChangeLog_Promoted; ChangeLog)
+            { }
+        }
+
+        addlast(processing)
+        {
+            action(ChangeLog)
+            {
+                Caption = 'Change Log';
+                ToolTip = 'Change Log';
+                ApplicationArea = All;
+                Image = ChangeLog;
+                RunObject = Page "Change Log Entries";
+                RunPageLink = "Primary Key Field 2 Value" = field("Pre-Assigned No.");
+            }
+        }
+    }
+
     var
         LookupUserId: Codeunit TlyLookupUserID;
 }

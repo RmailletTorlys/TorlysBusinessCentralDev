@@ -121,6 +121,9 @@ pageextension 50136 TlyPostedPurchRcpt extends "Posted Purchase Receipt"
     {
         addlast(Category_Category4)
         {
+            actionref(ChangeLog_Promoted; ChangeLog)
+            { }
+
             actionref(LinkededSO; "View and Fill Linked SO")
             {
             }
@@ -128,6 +131,16 @@ pageextension 50136 TlyPostedPurchRcpt extends "Posted Purchase Receipt"
 
         addlast("&Receipt")
         {
+            action(ChangeLog)
+            {
+                Caption = 'Change Log';
+                ToolTip = 'Change Log';
+                ApplicationArea = All;
+                Image = ChangeLog;
+                RunObject = Page "Change Log Entries";
+                RunPageLink = "Primary Key Field 2 Value" = field("Order No.");
+            }
+
             action("View and Fill Linked SO")
             {
                 ApplicationArea = Location;

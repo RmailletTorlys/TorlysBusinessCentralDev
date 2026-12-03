@@ -265,6 +265,28 @@ pageextension 50052 TlyPurchCrMemo extends "Purchase Credit Memo"
         }
     }
 
+    actions
+    {
+        addlast(Category_Category6)
+        {
+            actionref(ChangeLog_Promoted; ChangeLog)
+            { }
+        }
+
+        addfirst("F&unctions")
+        {
+            action(ChangeLog)
+            {
+                Caption = 'Change Log';
+                ToolTip = 'Change Log';
+                ApplicationArea = All;
+                Image = ChangeLog;
+                RunObject = Page "Change Log Entries";
+                RunPageLink = "Primary Key Field 2 Value" = field("No.");
+            }
+        }
+    }
+
     var
         LookupUserId: Codeunit TlyLookupUserID;
 }

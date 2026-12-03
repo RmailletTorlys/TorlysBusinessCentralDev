@@ -9,9 +9,10 @@
 // // TLY-SD - 10/15/2026 - made changes/edits, started to create v2 procedures
 // // TLY-SD - 11/12/2026 - made more changes, fixed "exit" and "else if" of new procedures
 // // TLY-SD - 11/27/2026 - added in reset of procedure variable as it was only working for CAL and not TOR
+// // TLY-SD - 11/30/2026 - dont show other location if inbounds
 
 
-// codeunit 52231 TlyNTNInventorySynch
+// codeunit 50231 TlyNTNInventorySynch
 // {
 //     Subtype = Normal;
 
@@ -415,6 +416,8 @@
 
 //     procedure GetBucket1v2Qty(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket1v2Qty: Decimal
 //     //new method - December 2026
+//     //this checks for quantites in other locations
+//     //but if there are quantities inbound, it will leave these blank
 //     var
 //         Item: Record "Item";
 //     begin
@@ -441,9 +444,13 @@
 //                 Item.SetFilter("Location Filter", 'TOR|TMT')
 //         end;
 
-//         if Item.Get(ItemNo) then begin
-//             Item.CalcFields(Item.Inventory, Item."Qty. to Ship", Item."Qty. to Ship (Transfer)");
-//             Bucket1v2Qty := Item.Inventory - Item."Qty. to Ship" - Item."Qty. to Ship (Transfer)";
+//         if GetBucket2v2Qty(ItemNo, VariantCode, LocationCode) > 0 then begin
+//             if Item.Get(ItemNo) then begin
+//                 Item.CalcFields(Item.Inventory, Item."Qty. to Ship", Item."Qty. to Ship (Transfer)");
+//                 Bucket1v2Qty := Item.Inventory - Item."Qty. to Ship" - Item."Qty. to Ship (Transfer)";
+//             end;
+//         end else begin
+//             Bucket1v2Qty := 0;
 //         end;
 
 //         exit(Bucket1v2Qty);
@@ -451,6 +458,7 @@
 
 //     procedure GetBucket1v2Date(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket1v2Date: Date
 //     //new method - December 2026
+//     //this sets a hardcoded date if there is inventory at the other locations
 //     begin
 //         if not DVPNTNSetup.ReadPermission then begin
 //             Message('You do not have permission to read the NTN Setup record.');
@@ -481,6 +489,7 @@
 
 //     procedure GetBucket2v2Date(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket2v2Date: Date
 //     //new method - December 2026
+//     //this gets the date of the first inbound transfer
 //     var
 //         TransferLine: Record "Transfer Line";
 //     begin
@@ -501,7 +510,7 @@
 //         TransferLine.SetRange("Transfer-to Code", LocationCode);
 //         TransferLine.SetFilter("Qty. in Transit", '<>0');
 //         if TransferLine.Find('-') then begin
-//             Bucket2v2Date := TransferLine."Receipt Date";
+//             Bucket2v2Date := TransferLine."Receipt Date" + 1;
 //         end else begin
 //             Bucket2v2Date := 0D;
 //         end;
@@ -511,7 +520,8 @@
 
 //     procedure GetBucket2v2Qty(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket2v2Qty: Decimal
 //     //new method - December 2026
-//     var
+//     //this gets the quantity on the first inbound transfer using the date above
+//         var
 //         TransferLine: Record "Transfer Line";
 //     begin
 //         if not DVPNTNSetup.ReadPermission then begin
@@ -529,7 +539,7 @@
 //             TransferLine.Reset();
 //             TransferLine.SetFilter("Item No.", ItemNo);
 //             TransferLine.SetRange("Transfer-to Code", LocationCode);
-//             TransferLine.SetRange("Receipt Date", GetBucket2v2Date(ItemNo, VariantCode, LocationCode));
+//             TransferLine.SetRange("Receipt Date", GetBucket2v2Date(ItemNo, VariantCode, LocationCode) - 1);
 //             TransferLine.CalcSums("Qty. in Transit");
 //             Bucket2v2Qty := TransferLine."Qty. in Transit";
 //         end else begin
@@ -541,6 +551,8 @@
 
 //     procedure GetBucket3v2Date(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket3v2Date: Date
 //     //new method - December 2026
+//     //this gets the date of the second inbound transfer
+//     //only if there was a date for the first inbound transfer
 //     var
 //         TransferLine: Record "Transfer Line";
 //     begin
@@ -561,9 +573,9 @@
 //             TransferLine.SetFilter("Item No.", ItemNo);
 //             TransferLine.SetRange("Transfer-to Code", LocationCode);
 //             TransferLine.SetFilter("Qty. in Transit", '<>0');
-//             TransferLine.SetRange("Receipt Date", GetBucket2v2Date(ItemNo, VariantCode, LocationCode) + 1, 20441201D);
+//             TransferLine.SetRange("Receipt Date", GetBucket2v2Date(ItemNo, VariantCode, LocationCode), 20441201D);
 //             if TransferLine.Find('-') then begin
-//                 Bucket3v2Date := TransferLine."Receipt Date";
+//                 Bucket3v2Date := TransferLine."Receipt Date" + 1;
 //             end else begin
 //                 Bucket3v2Date := 0D;
 //             end;
@@ -576,6 +588,8 @@
 
 //     procedure GetBucket3v2Qty(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket3v2Qty: Decimal
 //     //new method - December 2026
+//     //this gets the quantity on the second inbound transfer
+//     //only if there is a date for the second inbound transfer
 //     var
 //         TransferLine: Record "Transfer Line";
 //     begin
@@ -594,7 +608,7 @@
 //             TransferLine.Reset();
 //             TransferLine.SetFilter("Item No.", ItemNo);
 //             TransferLine.SetRange("Transfer-to Code", LocationCode);
-//             TransferLine.SetRange("Receipt Date", GetBucket3v2Date(ItemNo, VariantCode, LocationCode));
+//             TransferLine.SetRange("Receipt Date", GetBucket3v2Date(ItemNo, VariantCode, LocationCode) - 1);
 //             TransferLine.CalcSums("Qty. in Transit");
 //             Bucket3v2Qty := TransferLine."Qty. in Transit";
 //         end else begin
@@ -606,6 +620,8 @@
 
 //     procedure GetBucket4v2Date(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket4v2Date: Date
 //     //new method - December 2026
+//     //this gets the date of the third inbound transfer
+//     //only if there was a date for the second inbound transfer
 //     var
 //         TransferLine: Record "Transfer Line";
 //     begin
@@ -626,9 +642,9 @@
 //             TransferLine.SetFilter("Item No.", ItemNo);
 //             TransferLine.SetRange("Transfer-to Code", LocationCode);
 //             TransferLine.SetFilter("Qty. in Transit", '<>0');
-//             TransferLine.SetRange("Receipt Date", GetBucket3v2Date(ItemNo, VariantCode, LocationCode) + 1, 20441201D);
+//             TransferLine.SetRange("Receipt Date", GetBucket3v2Date(ItemNo, VariantCode, LocationCode), 20441201D);
 //             if TransferLine.Find('-') then begin
-//                 Bucket4v2Date := TransferLine."Receipt Date";
+//                 Bucket4v2Date := TransferLine."Receipt Date" + 1;
 //             end else begin
 //                 Bucket4v2Date := 0D;
 //             end;
@@ -641,6 +657,8 @@
 
 //     procedure GetBucket4v2Qty(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket4v2Qty: Decimal
 //     //new method - December 2026
+//     //this gets the quantity on the third inbound transfer
+//     //only if there is a date for the third inbound transfer
 //     var
 //         TransferLine: Record "Transfer Line";
 //     begin

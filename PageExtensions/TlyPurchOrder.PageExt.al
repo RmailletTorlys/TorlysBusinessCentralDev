@@ -364,6 +364,12 @@ pageextension 50050 TlyPurchOrder extends "Purchase Order"
             { }
         }
 
+        addlast(Category_Category8)
+        {
+            actionref(ChangeLog_Promoted; ChangeLog)
+            { }
+        }
+
         addlast(Print)
         {
             action("Receiving Report (PO)")
@@ -378,6 +384,19 @@ pageextension 50050 TlyPurchOrder extends "Purchase Order"
                 begin
                     TorlysDocPrint.PrintReceivingPOFromPO(Rec);
                 end;
+            }
+        }
+
+        addfirst("F&unctions")
+        {
+            action(ChangeLog)
+            {
+                Caption = 'Change Log';
+                ToolTip = 'Change Log';
+                ApplicationArea = All;
+                Image = ChangeLog;
+                RunObject = Page "Change Log Entries";
+                RunPageLink = "Primary Key Field 2 Value" = field("No.");
             }
         }
     }

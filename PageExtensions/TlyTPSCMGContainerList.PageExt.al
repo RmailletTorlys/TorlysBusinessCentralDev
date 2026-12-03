@@ -394,9 +394,14 @@ pageextension 59744 TlyTPSCMGContainerList extends "TPS CMG Container List"
                 Image = Calendar;
                 trigger OnAction()
                 var
+                    UserSetup: Record "User Setup"; //TLY-SD - 12/01/2026 - per JK
                     ContainerHeader: Record "TPS CMG Container Header";
                     DatePage: Page "Date-Time Dialog";
                 begin
+                    UserSetup.Get(UserId); //TLY-SD - 12/01/2026 - per JK
+                    if UserSetup."Default Location Code" <> Rec."Location Code" then //TLY-SD - 12/01/2026 - per JK
+                        Error('This container is not for your location.'); //TLY-SD - 12/01/2026 - per JK
+
                     CurrPage.SetSelectionFilter(ContainerHeader);
                     if ContainerHeader.FindSet() then begin
                         DatePage.LookupMode(true);

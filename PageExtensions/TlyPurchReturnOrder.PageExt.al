@@ -257,6 +257,28 @@ pageextension 56640 TlyPurchReturnOrder extends "Purchase Return Order"
         }
     }
 
+    actions
+    {
+        addlast(Category_Category11)
+        {
+            actionref(ChangeLog_Promoted; ChangeLog)
+            { }
+        }
+
+        addfirst("F&unctions")
+        {
+            action(ChangeLog)
+            {
+                Caption = 'Change Log';
+                ToolTip = 'Change Log';
+                ApplicationArea = All;
+                Image = ChangeLog;
+                RunObject = Page "Change Log Entries";
+                RunPageLink = "Primary Key Field 2 Value" = field("No.");
+            }
+        }
+    }
+
     var
         LookupUserId: Codeunit TlyLookupUserID;
 

@@ -222,7 +222,28 @@ pageextension 50051 TlyPurchInvoice extends "Purchase Invoice"
             Editable = true;
             Importance = Promoted;
         }
+    }
 
+    actions
+    {
+        addlast(Category_Category5)
+        {
+            actionref(ChangeLog_Promoted; ChangeLog)
+            { }
+        }
+
+        addfirst("F&unctions")
+        {
+            action(ChangeLog)
+            {
+                Caption = 'Change Log';
+                ToolTip = 'Change Log';
+                ApplicationArea = All;
+                Image = ChangeLog;
+                RunObject = Page "Change Log Entries";
+                RunPageLink = "Primary Key Field 2 Value" = field("No.");
+            }
+        }
     }
 
     var

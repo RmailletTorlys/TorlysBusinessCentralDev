@@ -1413,6 +1413,7 @@ pageextension 50042 TlySalesOrder extends "Sales Order"
                 RunPageLink = "Primary Key Field 2 Value" = field("No.");
             }
         }
+
         modify(SendEmailConfirmation)
         {
             Visible = false;

@@ -478,7 +478,7 @@ pageextension 50130 TlyPostedSalesShipment extends "Posted Sales Shipment"
             actionref(PrintLaceyAct_Promoted; PrintLaceyAct)
             { }
 
-            actionref(PrintTCSA_Promoted; PrintTCSA)
+            actionref(PrintTSCA_Promoted; PrintTSCA)
             { }
 
             actionref(PrintSteelAluminium_Promoted; PrintSteelAluminum)
@@ -530,7 +530,6 @@ pageextension 50130 TlyPostedSalesShipment extends "Posted Sales Shipment"
                     TorlysDocPrint: Codeunit TlyDocumentPrint;
                 begin
                     TorlysDocPrint.PrintProformaFromSH(Rec);
-                    // Message('proforma');
                 end;
             }
 
@@ -545,7 +544,6 @@ pageextension 50130 TlyPostedSalesShipment extends "Posted Sales Shipment"
                     TorlysDocPrint: Codeunit TlyDocumentPrint;
                 begin
                     TorlysDocPrint.PrintB13SalesFromSH(Rec);
-                    // Message('B13 sales');
                 end;
             }
 
@@ -560,7 +558,6 @@ pageextension 50130 TlyPostedSalesShipment extends "Posted Sales Shipment"
                     TorlysDocPrint: Codeunit TlyDocumentPrint;
                 begin
                     TorlysDocPrint.PrintB13PurchaseFromSH(Rec);
-                    // Message('B13 purchases');
                 end;
             }
 
@@ -571,20 +568,24 @@ pageextension 50130 TlyPostedSalesShipment extends "Posted Sales Shipment"
                 Image = PrintVAT;
                 ToolTip = 'Print Lacey Act';
                 trigger OnAction()
+                var
+                    TorlysDocPrint: Codeunit TlyDocumentPrint;
                 begin
-                    Message('lacey');
+                    TorlysDocPrint.PrintLaceyFromSH(Rec);
                 end;
             }
 
-            action(PrintTCSA)
+            action(PrintTSCA)
             {
                 ApplicationArea = All;
-                Caption = 'Print TCSA';
+                Caption = 'Print TSCA';
                 Image = PrintVAT;
-                ToolTip = 'Print TCSA';
+                ToolTip = 'Print TSCA';
                 trigger OnAction()
+                var
+                    TorlysDocPrint: Codeunit TlyDocumentPrint;
                 begin
-                    Message('tcsa');
+                    TorlysDocPrint.PrintTSCAFromSH(Rec);
                 end;
             }
 
@@ -595,8 +596,10 @@ pageextension 50130 TlyPostedSalesShipment extends "Posted Sales Shipment"
                 Image = PrintVAT;
                 ToolTip = 'Print Steel Aluminum Derivative';
                 trigger OnAction()
+                var
+                    TorlysDocPrint: Codeunit TlyDocumentPrint;
                 begin
-                    Message('Aluminum');
+                    TorlysDocPrint.PrintSteelAluminumSH(Rec);
                 end;
             }
         }

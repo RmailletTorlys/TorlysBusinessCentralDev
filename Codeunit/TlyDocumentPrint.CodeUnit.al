@@ -365,4 +365,22 @@ codeunit 50299 TlyDocumentPrint
         Customer.SetRange("No.", Customer."No.");
         Report.RunModal(120, true, false, Customer)
     end;
+
+    procedure PrintLaceyFromSH(SalesShipmentHeader: Record "Sales Shipment Header"): Boolean
+    begin
+        SalesShipmentHeader.SetRange("No.", SalesShipmentHeader."No.");
+        Report.RunModal(50086, true, false, SalesShipmentHeader)
+    end;
+
+    procedure PrintTSCAFromSH(SalesShipmentHeader: Record "Sales Shipment Header"): Boolean
+    begin
+        SalesShipmentHeader.SetRange("No.", SalesShipmentHeader."No.");
+        Report.RunModal(50090, true, false, SalesShipmentHeader)
+    end;
+
+    procedure PrintSteelAluminumSH(SalesShipmentHeader: Record "Sales Shipment Header"): Boolean
+    begin
+        SalesShipmentHeader.SetRange("No.", SalesShipmentHeader."No.");
+        Report.RunModal(50088, true, false, SalesShipmentHeader)
+    end;
 }

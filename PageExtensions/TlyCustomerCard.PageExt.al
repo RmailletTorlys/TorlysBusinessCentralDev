@@ -713,7 +713,7 @@ pageextension 50021 TlyCustomerCard extends "Customer Card"
 
         modify("Customer Price Group")
         {
-            Editable = (UserDept = UserDept::"Accounts Receivable");
+            Editable = (UserDept = UserDept::"Accounts Receivable") or (UserDept = UserDept::IT);
         }
 
         modify("Currency Code")

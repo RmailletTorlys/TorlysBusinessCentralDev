@@ -293,6 +293,14 @@ pageextension 56630 TlySalesReturnOrder extends "Sales Return Order"
                     ApplicationArea = All;
                     Importance = Additional;
                 }
+
+                field("Warehouse Verify"; Rec."Warehouse Verify")
+                {
+                    Caption = 'Warehouse Verify';
+                    ToolTip = 'Warehouse Verify';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
             }
         }
 

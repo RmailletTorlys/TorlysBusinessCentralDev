@@ -385,6 +385,12 @@ tableextension 56660 TlyReturnReceiptHeader extends "Return Receipt Header"
             CalcFormula = lookup("Dimension Set Entry"."Dimension Value Code" where("Dimension Set ID" = field("Dimension Set ID"), "Dimension Code" = filter('CHANNEL')));
             Editable = false;
         }
+
+        field(50070; "Warehouse Verify"; Boolean)
+        {
+            Caption = 'Warehouse Verify';
+            DataClassification = CustomerContent;
+        }
     }
 
     procedure ShowShortcutDimCode(var ShortcutDimCode: array[8] of Code[20])

@@ -581,12 +581,32 @@ pageextension 50031 TlyItemList extends "Item List"
             { }
         }
 
+        addafter(SalesPriceLists_Promoted)
+        {
+            actionref(TierPrices_Promoted; TierPrices)
+            { }
+        }
+
         addafter(Attributes_Promoted)
         {
             actionref(BCItemAttributeMapping_Promoted; BCItemAttributeMapping)
             { }
             actionref(NTNItemAttributeMapping_Promoted; NTNItemAttributeMapping)
             { }
+        }
+
+        addafter(SalesPriceLists)
+        {
+            action(TierPrices)
+            {
+                Caption = 'Tier Prices';
+                ToolTip = 'Tier Prices';
+                ApplicationArea = All;
+                Image = SalesPrices;
+                RunObject = Page "Price List Line Review";
+                RunPageLink = "Price Type" = filter('Sale'), "Asset No." = field("Sales Price Code"), "Price List Code" = filter('TIER*');
+                RunPageView = sorting("Assign-to No.", "Price List Code", "Asset Type", "Asset No.", "Starting Date", "Ending Date");
+            }
         }
 
         addafter(Attributes)

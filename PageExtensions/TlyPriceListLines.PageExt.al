@@ -11,6 +11,7 @@ pageextension 57001 TlyPriceListLines extends "Price List Lines"
                 ApplicationArea = All;
                 Editable = false;
             }
+
             field("Full Pallet Price"; Rec."Stocking Pallet Price")
             {
                 Caption = 'Full Pallet Price';
@@ -21,11 +22,13 @@ pageextension 57001 TlyPriceListLines extends "Price List Lines"
                     UpdateFullPalletPriceTier();
                 end;
             }
+
             field("Full Pallet Price Tier"; FullPalletPriceTier)
             {
                 Caption = 'Full Pallet Price Tier';
                 ToolTip = 'Full Pallet Price Tier';
                 ApplicationArea = All;
+                Editable = false;
             }
             field(SystemCreatedBy; LookupUserId.UserId(Rec.SystemCreatedBy))
             {
@@ -33,6 +36,7 @@ pageextension 57001 TlyPriceListLines extends "Price List Lines"
                 ToolTip = 'Created By';
                 ApplicationArea = All;
             }
+
             field(SystemCreatedAt; Rec.SystemCreatedAt)
             {
                 Caption = 'Created At';

@@ -64,6 +64,30 @@ pageextension 50032 TlyItemLookup extends "Item Lookup"
                 Visible = true;
             }
 
+            field("Qty. on Hand (TOR)"; Rec."Qty. on Hand (TOR)")
+            {
+                Caption = 'Qty. on Hand (TOR)';
+                ToolTip = 'Qty. on Hand (TOR)';
+                ApplicationArea = All;
+                Visible = true;
+            }
+
+            field("Qty. on Hand (TMT)"; Rec."Qty. on Hand (TMT)")
+            {
+                Caption = 'Qty. on Hand (TMT)';
+                ToolTip = 'Qty. on Hand (TMT)';
+                ApplicationArea = All;
+                Visible = true;
+            }
+
+            field("Qty. on Hand (CAL)"; Rec."Qty. on Hand (CAL)")
+            {
+                Caption = 'Qty. on Hand (CAL)';
+                ToolTip = 'Qty. on Hand (CAL)';
+                ApplicationArea = All;
+                Visible = true;
+            }
+
             field("Sales (Qty.) - 13W"; Rec."Sales (Qty.) - 90D")
             {
                 Caption = 'Sales (Qty.) - 13W';

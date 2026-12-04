@@ -454,6 +454,12 @@ tableextension 50036 TlySalesHeader extends "Sales Header"
             Editable = false;
         }
 
+        field(50070; "Warehouse Verify"; Boolean)
+        {
+            Caption = 'Warehouse Verify';
+            DataClassification = CustomerContent;
+        }
+
         modify("Sell-to Customer No.")
         {
             trigger OnAfterValidate()

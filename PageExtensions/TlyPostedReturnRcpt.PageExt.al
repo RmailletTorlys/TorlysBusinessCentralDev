@@ -64,6 +64,18 @@ pageextension 56660 TlyPostedReturnRcpt extends "Posted Return Receipt"
                 ToolTip = 'Original Invoice No.';
                 ApplicationArea = All;
                 Importance = Standard;
+                trigger OnDrillDown()
+                var
+                    SalesInv: Record "Sales Invoice Header";
+                begin
+                    //TLY-SD - 11/13/2026 - start - a temporary fix to allow for BC invoice validation but skip for NAV until we can turn TableRelation on
+                    SalesInv.Reset();
+                    SalesInv.SetRange("No.", Rec."Original Invoice No.");
+                    if SalesInv.Find('-') then begin
+                        Page.Run(132, SalesInv);
+                    end;
+                end;
+                //TLY-SD - 11/13/2026 - end
             }
             field("Rebill Invoice No."; Rec."Rebill Invoice No.")
             {
@@ -123,6 +135,71 @@ pageextension 56660 TlyPostedReturnRcpt extends "Posted Return Receipt"
                 ApplicationArea = All;
                 Editable = false;
                 Importance = Additional;
+            }
+        }
+
+        addafter(General)
+        {
+            group(Warehosue)
+            {
+                Caption = 'Warehouse';
+                field("Return BOL No."; Rec."Return BOL No.")
+                {
+                    Caption = 'Return BOL No.';
+                    ToolTip = 'Return BOL No.';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
+                field("Shipping Agent Code1"; Rec."Shipping Agent Code")
+                {
+                    Caption = 'Shipping Agent Code';
+                    ToolTip = 'Shipping Agent Code';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
+                field("Return Received By"; Rec."Received By")
+                {
+                    Caption = 'Return Received By';
+                    ToolTip = 'Return Received By';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
+                field("Return Damaged Detected"; Rec."Return Damaged Detected")
+                {
+                    Caption = 'Return Damaged Detected';
+                    ToolTip = 'Return Damaged Detected';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
+                field("Return Bin Location"; Rec."Return Bin Location")
+                {
+                    Caption = 'Return Bin Location';
+                    ToolTip = 'Return Bin Location';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
+                field("Return Put Away By"; Rec."Return Put Away By")
+                {
+                    Caption = 'Return Put Away By';
+                    ToolTip = 'Return Put Away By';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
+                field("Return Put Away Date"; Rec."Put Away Date")
+                {
+                    Caption = 'Return Put Away Date';
+                    ToolTip = 'Return Put Away Date';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
+
+                field("Warehouse Verify"; Rec."Warehouse Verify")
+                {
+                    Caption = 'Warehouse Verify';
+                    ToolTip = 'Warehouse Verify';
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
             }
         }
 

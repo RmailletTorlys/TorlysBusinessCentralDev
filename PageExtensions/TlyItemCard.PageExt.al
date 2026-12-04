@@ -882,7 +882,13 @@ pageextension 50030 TlyItemCard extends "Item Card"
 
         addafter("Cost Shares_Promoted")
         {
-            actionref(ChangeLog_Promoted; "Change Log")
+            actionref(ChangeLog_Promoted; ChangeLog)
+            { }
+        }
+
+        addafter(SalesPriceLists_Promoted)
+        {
+            actionref(TierPrices_Promoted; TierPrices)
             { }
         }
 
@@ -938,7 +944,7 @@ pageextension 50030 TlyItemCard extends "Item Card"
 
         addafter("Cost Shares")
         {
-            action("Change Log")
+            action(ChangeLog)
             {
                 Caption = 'Change Log';
                 ToolTip = 'Change Log';
@@ -946,6 +952,20 @@ pageextension 50030 TlyItemCard extends "Item Card"
                 Image = ChangeLog;
                 RunObject = Page "Change Log Entries";
                 RunPageLink = "Primary Key Field 1 Value" = field("No.");
+            }
+        }
+
+        addafter(SalesPriceLists)
+        {
+            action(TierPrices)
+            {
+                Caption = 'Tier Prices';
+                ToolTip = 'Tier Prices';
+                ApplicationArea = All;
+                Image = SalesPrices;
+                RunObject = Page "Price List Line Review";
+                RunPageLink = "Price Type" = filter('Sale'), "Asset No." = field("Sales Price Code"), "Price List Code" = filter('TIER*');
+                RunPageView = sorting("Assign-to No.", "Price List Code", "Asset Type", "Asset No.", "Starting Date", "Ending Date");
             }
         }
 

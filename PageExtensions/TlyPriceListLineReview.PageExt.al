@@ -11,14 +11,14 @@ pageextension 57005 TlyPriceListLineReview extends "Price List Line Review"
                 ApplicationArea = All;
                 Caption = 'Shipment Method Code';
                 ToolTip = 'Shipment Method Code';
-                // Visible = Rec."Price Type" = Rec."Price Type"::Purchase;
+                Visible = IsPurchPrice;
             }
             field("Cost Based On"; Rec."Cost Based On")
             {
                 ApplicationArea = All;
                 Caption = 'Cost Based On';
                 ToolTip = 'Cost Based On';
-                // Visible = Rec."Price Type" = Rec."Price Type"::Purchase;
+                Visible = IsPurchPrice;
             }
         }
 
@@ -26,18 +26,41 @@ pageextension 57005 TlyPriceListLineReview extends "Price List Line Review"
 
         addafter("Unit Price")
         {
-            // field("Full Pallet Price"; Rec."Full Pallet Price")
-            // {
-            //     Caption = 'Full Pallet Price';
-            //     ToolTip = 'Full Pallet Price';
-            //     ApplicationArea = All;
-            //     Visible = Rec."Price Type" = Rec."Price Type"::Sale;
-            // }
+            field("Unit Price Tier"; UnitPriceTier)
+            {
+                Caption = 'Unit Price Tier';
+                ToolTip = 'Unit Price Tier';
+                ApplicationArea = All;
+                Editable = false;
+                Visible = SaleVisible;
+            }
+            field("Full Pallet Price"; Rec."Stocking Pallet Price")
+            {
+                Caption = 'Full Pallet Price';
+                ToolTip = 'Full Pallet Price';
+                ApplicationArea = All;
+                Visible = SaleVisible;
+                trigger OnValidate()
+                begin
+                    UpdateFullPalletPriceTier();
+                end;
+            }
+
+            field("Full Pallet Price Tier"; FullPalletPriceTier)
+            {
+                Caption = 'Full Pallet Price Tier';
+                ToolTip = 'Full Pallet Price Tier';
+                ApplicationArea = All;
+                Editable = false;
+                Visible = SaleVisible;
+            }
+
             field(SystemCreatedBy; LookupUserId.UserId(Rec.SystemCreatedBy))
             {
                 Caption = 'Created By';
                 ToolTip = 'Created By';
                 ApplicationArea = All;
+                Editable = false;
             }
 
             field(SystemCreatedAt; Rec.SystemCreatedAt)
@@ -45,6 +68,7 @@ pageextension 57005 TlyPriceListLineReview extends "Price List Line Review"
                 Caption = 'Created At';
                 ToolTip = 'Created At';
                 ApplicationArea = All;
+                Editable = false;
             }
 
             field(SystemModifiedBy; LookupUserId.UserId(Rec.SystemModifiedBy))
@@ -52,6 +76,7 @@ pageextension 57005 TlyPriceListLineReview extends "Price List Line Review"
                 Caption = 'Modified By';
                 ToolTip = 'Modified By';
                 ApplicationArea = All;
+                Editable = false;
             }
 
             field(SystemModifiedAt; Rec.SystemModifiedAt)
@@ -59,6 +84,7 @@ pageextension 57005 TlyPriceListLineReview extends "Price List Line Review"
                 Caption = 'Modified At';
                 ToolTip = 'Modified At';
                 ApplicationArea = All;
+                Editable = false;
             }
         }
 
@@ -97,17 +123,114 @@ pageextension 57005 TlyPriceListLineReview extends "Price List Line Review"
             Visible = true;
         }
 
-        // modify("Minimum Quantity")
-        // {
-        //     Visible = Rec."Price Type" = Rec."Price Type"::Purchase;
-        // }
+        modify("Minimum Quantity")
+        {
+            Visible = IsPurchPrice;
+        }
 
         modify("Unit Price")
         {
-            Visible = Rec."Price Type" = Rec."Price Type"::Sale;
+            Visible = SaleVisible;
+            trigger OnAfterValidate()
+            begin
+                UpdateUnitPriceTier();
+            end;
+        }
+    }
+
+    actions
+    {
+        addafter(VerifyLines_Promoted)
+        {
+            actionref(ShowCurrent_Promoted; ShowCurrent)
+            {
+            }
+        }
+
+        addafter(VerifyLines)
+        {
+            action(ShowCurrent)
+            {
+                ApplicationArea = All;
+                Caption = 'Show Current Only';
+                trigger OnAction()
+                begin
+                    Rec.SetCurrentKey("Assign-to No.", "Price List Code", "Asset Type", "Asset No.", "Starting Date", "Ending Date"); //copied from button on item card and list
+                    Rec.SetFilter("Ending Date", '%1|>%2', 0D, WorkDate());
+                end;
+            }
         }
     }
 
     var
         LookupUserID: Codeunit TlyLookupUserID;
+        UnitPriceTier: Code[20];
+        FullPalletPriceTier: Code[20];
+        SaleVisible: Boolean;
+
+    trigger OnOpenPage()
+    begin
+        SaleVisibility();
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        UpdateUnitPriceTier();
+        UpdateFullPalletPriceTier();
+        SaleVisibility();
+    end;
+
+    procedure UpdateUnitPriceTier();
+    var
+        Customer: Record "Customer";
+        PriceLine: Record "Price List Line";
+    begin
+        UnitPriceTier := '';
+
+        if Rec."Assign-to No." = '' then exit;
+        if Rec."Source Type" <> Rec."Source Type"::Customer then exit;
+
+        Customer.Get(Rec."Assign-to No.");
+        PriceLine.Reset();
+        PriceLine.SetFilter("Price List Code", 'TIER*');
+        PriceLine.SetFilter("Assign-to No.", Customer."Customer Price Group");
+        PriceLine.SetFilter("Product No.", Rec."Product No.");
+        PriceLine.SetFilter("Ending Date", '%1', 0D);
+        PriceLine.SetRange("Unit Price", Rec."Unit Price");
+        if PriceLine.Find('-') then begin
+            UnitPriceTier := PriceLine."Price List Code";
+        end else begin
+            UnitPriceTier := '';
+        end;
+    end;
+
+    procedure UpdateFullPalletPriceTier();
+    var
+        Customer: Record "Customer";
+        PriceLine: Record "Price List Line";
+    begin
+        FullPalletPriceTier := '';
+
+        if Rec."Assign-to No." = '' then exit;
+        if Rec."Source Type" <> Rec."Source Type"::Customer then exit;
+
+        Customer.Get(Rec."Assign-to No.");
+        PriceLine.Reset();
+        PriceLine.SetFilter("Price List Code", 'TIER*');
+        PriceLine.SetFilter("Assign-to No.", Customer."Customer Price Group");
+        PriceLine.SetFilter("Product No.", Rec."Product No.");
+        PriceLine.SetFilter("Ending Date", '%1', 0D);
+        PriceLine.SetRange("Unit Price", Rec."Stocking Pallet Price");
+        if PriceLine.Find('-') then begin
+            FullPalletPriceTier := PriceLine."Price List Code";
+        end else begin
+            FullPalletPriceTier := '';
+        end;
+    end;
+
+    procedure SaleVisibility(): Boolean
+    begin
+        SaleVisible := Rec."Price Type" = Rec."Price Type"::Sale;
+        exit(SaleVisible);
+    end;
 }

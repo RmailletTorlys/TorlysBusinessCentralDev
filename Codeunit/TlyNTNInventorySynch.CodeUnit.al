@@ -471,9 +471,6 @@
 
 //         Bucket1v2Date := 0D;
 
-//         if GetBucket1v2Qty(ItemNo, VariantCode, LocationCode) = 0 then
-//             exit(0D);
-
 //         if LocationCode <> '' then begin
 //             if (LocationCode = 'TOR') and (GetBucket1v2Qty(ItemNo, VariantCode, 'TMT') <> 0) then begin
 //                 Bucket1v2Date := WorkDate() + 7;

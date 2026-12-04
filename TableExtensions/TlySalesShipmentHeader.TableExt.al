@@ -384,6 +384,12 @@ tableextension 50110 TlySalesShipmentHeader extends "Sales Shipment Header"
             CalcFormula = lookup("Dimension Set Entry"."Dimension Value Code" where("Dimension Set ID" = field("Dimension Set ID"), "Dimension Code" = filter('CHANNEL')));
             Editable = false;
         }
+
+        field(50070; "Warehouse Verify"; Boolean)
+        {
+            Caption = 'Warehouse Verify';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

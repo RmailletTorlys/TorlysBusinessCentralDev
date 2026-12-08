@@ -6,7 +6,7 @@ Query 56013 TlySalesHeaderAPI
     APIVersion = 'v2.0', 'v1.0';
     EntityName = 'salesHeader';
     EntitySetName = 'salesheaders';
-    DataAccessIntent = ReadOnly;
+    DataAccessIntent = ReadWrite;
 
     elements
     {

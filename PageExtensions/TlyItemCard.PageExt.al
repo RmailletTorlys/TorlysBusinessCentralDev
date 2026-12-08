@@ -304,6 +304,17 @@ pageextension 50030 TlyItemCard extends "Item Card"
                 Editable = false;
                 Visible = true;
             }
+
+            field("Profit (%)"; ProfitPercentage)
+            {
+                ApplicationArea = Dimensions;
+                Caption = 'Profit (%)';
+                ToolTip = 'Profit (%)';
+                DecimalPlaces = 2;
+                Editable = false;
+                Visible = true;
+            }
+
             field("Purchases (Qty.)"; Rec."Purchases (Qty.)")
             {
                 Caption = 'Purchases (Qty.)';
@@ -1005,6 +1016,7 @@ pageextension 50030 TlyItemCard extends "Item Card"
     var
         LookupUserId: Codeunit TlyLookupUserID;
         ShortcutDimCode: array[8] of Code[20];
+        ProfitPercentage: Decimal; //TLY-SD - 12/07/2026
 
     trigger OnOpenPage()
     var
@@ -1025,6 +1037,14 @@ pageextension 50030 TlyItemCard extends "Item Card"
     trigger OnAfterGetRecord()
     begin
         Rec.ShowShortcutDimCode(ShortcutDimCode);
+
+        //TLY-SD - 12/07/2026 - start
+        if Rec."Sales (LCY)" = 0 then begin
+            ProfitPercentage := 0;
+        end else begin
+            ProfitPercentage := ((Rec."Sales (LCY)" - Rec."COGS (LCY)") / Rec."Sales (LCY)") * 100;
+        end;
+        //TLY-SD - 12/07/2026 - end
     end;
 
     local procedure ValidateShortcutDimension(DimIndex: Integer)

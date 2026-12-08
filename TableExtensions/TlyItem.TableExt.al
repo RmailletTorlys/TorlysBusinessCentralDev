@@ -196,7 +196,7 @@ tableextension 50027 TlyItem extends Item
             CalcFormula = sum("Item Ledger Entry".Quantity where("Item No." = field("No."),
                                                                   "Global Dimension 1 Code" = field("Global Dimension 1 Filter"),
                                                                   "Global Dimension 2 Code" = field("Global Dimension 2 Filter"),
-                                                                  "Location Code" = const('TOR'),
+                                                                  "Location Code" = filter('TOR'),
                                                                   "Drop Shipment" = field("Drop Shipment Filter"),
                                                                   "Variant Code" = field("Variant Filter"),
                                                                   "Lot No." = field("Lot No. Filter"),
@@ -664,6 +664,42 @@ tableextension 50027 TlyItem extends Item
                                                                   "Unit of Measure Code" = field("Unit of Measure Filter"),
                                                                   "Package No." = field("Package No. Filter")));
             Editable = false;
+        }
+
+        field(50069; "Qty. in Transit (TOR)"; Decimal)
+        {
+            CalcFormula = sum("Transfer Line"."Qty. in Transit (Base)" where("Derived From Line No." = const(0),
+                                                                              "Item No." = field("No."),
+                                                                              "Transfer-to Code" = filter('TOR'),
+                                                                              "Variant Code" = field("Variant Filter"),
+                                                                              "Shortcut Dimension 1 Code" = field("Global Dimension 1 Filter"),
+                                                                              "Shortcut Dimension 2 Code" = field("Global Dimension 2 Filter"),
+                                                                              "Receipt Date" = field("Date Filter"),
+                                                                              "Unit of Measure Code" = field("Unit of Measure Filter")));
+            Caption = 'Qty. in Transit (TOR)';
+            ToolTip = 'Specifies the quantity of the items that are currently in transit.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+            AutoFormatType = 0;
+        }
+
+        field(50070; "Qty. in Transit (CAL)"; Decimal)
+        {
+            CalcFormula = sum("Transfer Line"."Qty. in Transit (Base)" where("Derived From Line No." = const(0),
+                                                                              "Item No." = field("No."),
+                                                                              "Transfer-to Code" = filter('CAL'),
+                                                                              "Variant Code" = field("Variant Filter"),
+                                                                              "Shortcut Dimension 1 Code" = field("Global Dimension 1 Filter"),
+                                                                              "Shortcut Dimension 2 Code" = field("Global Dimension 2 Filter"),
+                                                                              "Receipt Date" = field("Date Filter"),
+                                                                              "Unit of Measure Code" = field("Unit of Measure Filter")));
+            Caption = 'Qty. in Transit (CAL)';
+            ToolTip = 'Specifies the quantity of the items that are currently in transit.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
+            AutoFormatType = 0;
         }
 
         modify("Vendor No.")

@@ -32,13 +32,12 @@ codeunit 50141 "TlyAgedAccountsReceivables"
         TempBlob: Codeunit "Temp Blob";
         DesignTimeReportSelection: Codeunit "Design-time Report Selection";
         EmailMessage: Codeunit "Email Message";
-        Email: Codeunit Email;
         OutStr: OutStream;
         InStr: InStream;
         AsOfDate: Date;
+        OriginalWorkDate: Date;
         Params: Text;
     begin
-        // Last Friday: -CW = Monday of this week, -3D = previous Friday
         AsOfDate := CalcDate('<-CW-3D>', Today());
 
         Params :=
@@ -51,8 +50,14 @@ codeunit 50141 "TlyAgedAccountsReceivables"
 
         DesignTimeReportSelection.SetSelectedLayout(LayoutName);
 
+        OriginalWorkDate := WorkDate();
+        WorkDate(AsOfDate);
+
         TempBlob.CreateOutStream(OutStr);
         Report.SaveAs(ReportId, Params, ReportFormat::Pdf, OutStr);
+
+        WorkDate(OriginalWorkDate);
+
         TempBlob.CreateInStream(InStr);
 
         EmailMessage.Create(Recipient,

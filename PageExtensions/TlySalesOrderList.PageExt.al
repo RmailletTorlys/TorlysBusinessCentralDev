@@ -520,6 +520,12 @@ pageextension 59305 TlySalesOrderList extends "Sales Order List"
                 Filters = where("No." = filter('NTN*|SS*'), "Status" = const(Open));
                 Visible = (UserDepartment = UserDepartment::IT) or (UserDepartment = UserDepartment::"Executive") or (UserDepartment = UserDepartment::"Customer Service");
             }
+            view(SwatchSample)
+            {
+                Caption = 'Swatch Sample Orders';
+                Filters = where("Sell-to Customer No." = filter('SWATCH SAMPLE'));
+                Visible = (UserDepartment = UserDepartment::IT) or (UserDepartment = UserDepartment::"Executive") or (UserDepartment = UserDepartment::"Customer Service") or (UserDepartment = UserDepartment::"Marketing");
+            }
             view(PickupOnly)
             {
                 Caption = 'Pickup Only';

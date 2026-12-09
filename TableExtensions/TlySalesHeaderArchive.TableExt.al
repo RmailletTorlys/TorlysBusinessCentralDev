@@ -306,7 +306,7 @@ tableextension 55107 TlySalesHeaderArchive extends "Sales Header Archive"
             DataClassification = CustomerContent;
         }
 
-        field(50057; "Warehouse Notify Modify Field"; Text[15])
+        field(50057; "Warehouse Notify Modify Field"; Text[20])
         {
             Caption = 'Warehouse Notify Field';
             DataClassification = CustomerContent;

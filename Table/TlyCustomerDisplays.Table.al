@@ -88,15 +88,18 @@ table 51060 TlyCustomerDisplays
             FieldClass = FlowField;
             CalcFormula = lookup(Customer."Power Up Level" where("No." = field("Customer No.")));
         }
+
         field(13; "Display Type"; Enum TlyDisplayTypes)
         {
             Caption = 'Display Type';
         }
+
         field(14; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
         }
+
         field(15; "Item Category Description"; Text[100])
         {
             Caption = 'Item Category Description';
@@ -104,10 +107,12 @@ table 51060 TlyCustomerDisplays
             FieldClass = FlowField;
             CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
         }
+
         field(16; "Comments"; Text[100])
         {
             Caption = 'Comments';
         }
+
         field(17; "Salesperson Code"; Code[20])
         {
             Caption = 'Salesperson Code';
@@ -125,6 +130,14 @@ table 51060 TlyCustomerDisplays
             FieldClass = FlowField;
             CalcFormula = lookup("Ship-to Address"."Location Code" where("Code" = field("Ship-to Code")));
         }
+
+        //      field(19; "Channel"; Code[20])
+        // {
+        //     Caption = 'Power Up Level';
+        //     Editable = false;
+        //     FieldClass = FlowField;
+        //     CalcFormula = lookup(Customer."Channel Code" where("No." = field("Customer No.")));
+        // }
     }
 
     keys

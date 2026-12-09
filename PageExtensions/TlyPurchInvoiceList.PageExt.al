@@ -167,8 +167,24 @@ pageextension 59308 TlyPurchInvoiceList extends "Purchase Invoices"
         }
     }
 
+    views
+    {
+        addlast
+        {
+            view(PendingApporoval)
+            {
+                Caption = 'Pending Apporoval';
+                Filters = where(Status = filter('Pending Approval'));
+            }
+
+            view(Released)
+            {
+                Caption = 'Released';
+                Filters = where(Status = filter('Released'));
+            }
+        }
+    }
+
     var
         LookupUserId: Codeunit TlyLookupUserID;
-
-
 }

@@ -1,4 +1,4 @@
-table 50148 "Flow Approver Log"
+table 50148 TlyFlowApproverLog
 {
     Caption = 'Flow Approver Log';
     DataClassification = CustomerContent;

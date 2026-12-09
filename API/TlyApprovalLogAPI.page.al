@@ -6,7 +6,7 @@ page 50145 "Approver Log API"
     APIVersion = 'v1.0';
     EntityName = 'approverLog';
     EntitySetName = 'approverLogs';
-    SourceTable = "Flow Approver Log";
+    SourceTable = TlyFlowApproverLog;
     ODataKeyFields = SystemId;
     DelayedInsert = true;
     ModifyAllowed = false;

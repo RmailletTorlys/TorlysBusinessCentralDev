@@ -6,7 +6,7 @@ tableextension 50045 "Wf Webhook Entry Approver" extends "Workflow Webhook Entry
         {
             Caption = 'Approver Name';
             FieldClass = FlowField;
-            CalcFormula = lookup("Flow Approver Log"."Approver Name"
+            CalcFormula = lookup(TlyFlowApproverLog."Approver Name"
                 where("Workflow Step Instance ID" = field("Workflow Step Instance ID")));
             Editable = false;
         }
@@ -14,7 +14,7 @@ tableextension 50045 "Wf Webhook Entry Approver" extends "Workflow Webhook Entry
         {
             Caption = 'Approver Email';
             FieldClass = FlowField;
-            CalcFormula = lookup("Flow Approver Log"."Approver Email"
+            CalcFormula = lookup(TlyFlowApproverLog."Approver Email"
                 where("Workflow Step Instance ID" = field("Workflow Step Instance ID")));
             Editable = false;
         }

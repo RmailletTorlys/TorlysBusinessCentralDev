@@ -107,6 +107,12 @@ page 51015 TlyFreightZoneList
                     Caption = 'Ships on - Friday';
                     ToolTip = 'Ships on - Friday.';
                 }
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Shipping Agent Code';
+                    ToolTip = 'Specifies the shipping agent for this freight zone.';
+                }
             }
         }
         area(Factboxes)

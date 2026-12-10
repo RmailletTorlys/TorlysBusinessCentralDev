@@ -25,6 +25,12 @@ page 51016 TlyFreightZoneCard
                     Caption = 'Description';
                     ToolTip = 'Description of the freight zone.';
                 }
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Shipping Agent Code';
+                    ToolTip = 'Specifies the shipping agent for this freight zone.';
+                }
                 field(StartDate; Rec."Start Date")
                 {
                     ApplicationArea = All;

@@ -82,6 +82,12 @@ table 55001 TlyFreightZone
             Caption = 'Ships on - Friday';
             DataClassification = CustomerContent;
         }
+        field(16; "Shipping Agent Code"; Code[10])
+        {
+            Caption = 'Shipping Agent Code';
+            DataClassification = CustomerContent;
+            TableRelation = "Shipping Agent".Code;
+        }
     }
 
     keys

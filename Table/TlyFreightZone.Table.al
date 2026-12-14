@@ -86,7 +86,7 @@ table 55001 TlyFreightZone
         {
             Caption = 'Shipping Agent Code';
             DataClassification = CustomerContent;
-            TableRelation = "Shipping Agent".Code;
+            TableRelation = "Shipping Agent";
         }
     }
 

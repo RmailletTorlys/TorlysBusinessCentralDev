@@ -27,6 +27,14 @@ page 51015 TlyFreightZoneList
                     Caption = 'Description';
                     ToolTip = 'Description of the freight zone.';
                 }
+
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Shipping Agent Code';
+                    ToolTip = 'Specifies the shipping agent for this freight zone.';
+                }
+
                 field(StartDate; Rec."Start Date")
                 {
                     ApplicationArea = All;
@@ -34,6 +42,7 @@ page 51015 TlyFreightZoneList
                     ToolTip = 'Start date of the freight zone.';
                     Visible = false;
                 }
+
                 field(EndDate; Rec."End Date")
                 {
                     ApplicationArea = All;
@@ -47,18 +56,21 @@ page 51015 TlyFreightZoneList
                     Caption = 'Rate per sqft (floor)';
                     ToolTip = 'Rate per sqft (floor).';
                 }
+
                 field(MinimumCharge; Rec."Minimum Charge")
                 {
                     ApplicationArea = All;
                     Caption = 'Minimum Charge per Shipment';
                     ToolTip = 'Minimum Charge per Shipment.';
                 }
+
                 field(RatePerRollUnderlay; Rec."Rate per Roll (underlay)")
                 {
                     ApplicationArea = All;
                     Caption = 'Rate per Roll (underlay)';
                     ToolTip = 'Rate per Roll (underlay).';
                 }
+
                 field(RatePerCaseSheetUnderlay; Rec."Rate per Case (sheet underlay)")
                 {
                     ApplicationArea = All;
@@ -77,18 +89,21 @@ page 51015 TlyFreightZoneList
                     Caption = 'Tailgate Charge (If Applicable)';
                     ToolTip = 'Tailgate Charge (If Applicable).';
                 }
+
                 field(ShipsOnMonday; Rec."Ships on - Monday")
                 {
                     ApplicationArea = All;
                     Caption = 'Ships on - Monday';
                     ToolTip = 'Ships on - Monday.';
                 }
+
                 field(ShipsOnTuesday; Rec."Ships on - Tuesday")
                 {
                     ApplicationArea = All;
                     Caption = 'Ships on - Tuesday';
                     ToolTip = 'Ships on - Tuesday.';
                 }
+
                 field(ShipsOnWednesday; Rec."Ships on - Wednesday")
                 {
                     ApplicationArea = All;
@@ -101,6 +116,7 @@ page 51015 TlyFreightZoneList
                     Caption = 'Ships on - Thursday';
                     ToolTip = 'Ships on - Thursday.';
                 }
+
                 field(ShipsOnFriday; Rec."Ships on - Friday")
                 {
                     ApplicationArea = All;

@@ -88,6 +88,38 @@ pageextension 50032 TlyItemLookup extends "Item Lookup"
                 Visible = true;
             }
 
+            field("Qty. on SO (TOR)"; Rec."Qty. on Sales Order (TOR)")
+            {
+                Caption = 'Qty. on SO (TOR)';
+                ToolTip = 'Qty. on SO (TOR)';
+                ApplicationArea = All;
+                Visible = true;
+            }
+
+            field("Qty. on SO (CAL)"; Rec."Qty. on Sales Order (CAL)")
+            {
+                Caption = 'Qty. on SO (CAL)';
+                ToolTip = 'Qty. on SO (CAL)';
+                ApplicationArea = All;
+                Visible = true;
+            }
+
+            field("Qty. in Transit (TOR)"; Rec."Qty. in Transit (TOR)")
+            {
+                Caption = 'Qty. in Transit (TOR)';
+                ToolTip = 'Qty. in Transit (TOR)';
+                ApplicationArea = All;
+                Visible = true;
+            }
+
+            field("Qty. in Transit (CAL)"; Rec."Qty. in Transit (CAL)")
+            {
+                Caption = 'Qty. in Transit (CAL)';
+                ToolTip = 'Qty. in Transit (CAL)';
+                ApplicationArea = All;
+                Visible = true;
+            }
+
             field("Sales (Qty.) - 13W"; Rec."Sales (Qty.) - 90D")
             {
                 Caption = 'Sales (Qty.) - 13W';

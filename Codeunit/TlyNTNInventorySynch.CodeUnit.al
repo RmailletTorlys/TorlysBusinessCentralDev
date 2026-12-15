@@ -12,7 +12,7 @@
 // // TLY-SD - 11/30/2026 - dont show other location if inbounds
 
 
-// codeunit 50231 TlyNTNInventorySynch
+// codeunit 52231 TlyNTNInventorySynch
 // {
 //     Subtype = Normal;
 
@@ -518,7 +518,7 @@
 //     procedure GetBucket2v2Qty(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]) Bucket2v2Qty: Decimal
 //     //new method - December 2026
 //     //this gets the quantity on the first inbound transfer using the date above
-//         var
+//     var
 //         TransferLine: Record "Transfer Line";
 //     begin
 //         if not DVPNTNSetup.ReadPermission then begin

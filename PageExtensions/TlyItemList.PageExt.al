@@ -288,6 +288,26 @@ pageextension 50031 TlyItemList extends "Item List"
                 Editable = false;
                 Visible = true;
             }
+
+            field("Qty. in Transit (TOR)"; Rec."Qty. in Transit (TOR)")
+            {
+                Caption = 'Qty. in Transit (TOR)';
+                ToolTip = 'Qty. in Transit (TOR)';
+                ApplicationArea = All;
+                DecimalPlaces = 2;
+                Editable = false;
+                Visible = true;
+            }
+
+            field("Qty. in Transit (CAL)"; Rec."Qty. in Transit (CAL)")
+            {
+                Caption = 'Qty. in Transit (CAL)';
+                ToolTip = 'Qty. in Transit (CAL)';
+                ApplicationArea = All;
+                DecimalPlaces = 2;
+                Editable = false;
+                Visible = true;
+            }
             field("Sales (Qty.)"; Rec."Sales (Qty.)")
             {
                 ApplicationArea = Dimensions;
@@ -329,6 +349,16 @@ pageextension 50031 TlyItemList extends "Item List"
                 ApplicationArea = Dimensions;
                 Caption = 'Profit ($)';
                 ToolTip = 'Profit ($)';
+                DecimalPlaces = 2;
+                Editable = false;
+                Visible = true;
+            }
+
+            field("Profit (%)"; ProfitPercentage)
+            {
+                ApplicationArea = Dimensions;
+                Caption = 'Profit (%)';
+                ToolTip = 'Profit (%)';
                 DecimalPlaces = 2;
                 Editable = false;
                 Visible = true;
@@ -696,27 +726,66 @@ pageextension 50031 TlyItemList extends "Item List"
     {
         addlast
         {
-            view(NonMarketingOnly)
-            {
-                Caption = 'Non-Marketing Items';
-                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'));
-            }
-            view(MarketingOnly)
+            view(Marketing)
             {
                 Caption = 'Marketing Items';
                 Filters = where("Gen. Prod. Posting Group" = filter('MK*'));
             }
-            // view(NegativeInventory)
-            // {
-            //     Caption = 'Negative Inventory';
-            //     Filters = where("Inventory" = filter('<0'));
-            // }
+
+            view(NonMarketing)
+            {
+                Caption = 'Non-Marketing Items';
+                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'));
+            }
+
+            view(NewItems)
+            {
+                Caption = 'New Items';
+                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'), "New Item" = filter('Yes'));
+            }
+
+            view(CurrentItems)
+            {
+                Caption = 'Current Items';
+                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'), "Current Item" = filter('Yes'));
+            }
+
+            view(NonActiveCurrentItems)
+            {
+                Caption = 'Inactive Current Items';
+                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'), "Inactive Current Item" = filter('Yes'));
+            }
+
+            view(SunsetItems)
+            {
+                Caption = 'Sunset Items';
+                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'), "Sunset Item" = filter('Yes'));
+            }
+
+            view(DiscontinuedItems)
+            {
+                Caption = 'Discontinued Items';
+                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'), "Discontinued Item" = filter('Yes'));
+            }
+
+            view(SpecialItems)
+            {
+                Caption = 'Special Items';
+                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'), "Special Item" = filter('Yes'));
+            }
+
+            view(ClearanceItems)
+            {
+                Caption = 'Clearance Items';
+                Filters = where("Gen. Prod. Posting Group" = filter('<>MK*'), "Clearance Item" = filter('Yes'));
+            }
         }
     }
 
     var
         LookupUserId: Codeunit TlyLookupUserID;
         ShortcutDimCode: array[8] of Code[20];
+        ProfitPercentage: Decimal; //TLY-SD - 12/07/2026
 
     trigger OnOpenPage()
     begin
@@ -726,6 +795,14 @@ pageextension 50031 TlyItemList extends "Item List"
     trigger OnAfterGetRecord()
     begin
         Rec.ShowShortcutDimCode(ShortcutDimCode);
+
+        //TLY-SD - 12/07/2026 - start
+        if Rec."Sales (LCY)" = 0 then begin
+            ProfitPercentage := 0;
+        end else begin
+            ProfitPercentage := ((Rec."Sales (LCY)" - Rec."COGS (LCY)") / Rec."Sales (LCY)") * 100;
+        end;
+        //TLY-SD - 12/07/2026 - end
     end;
 
     local procedure ValidateShortcutDimension(DimIndex: Integer)

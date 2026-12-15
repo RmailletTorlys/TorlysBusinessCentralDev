@@ -126,7 +126,9 @@ tableextension 50036 TlySalesHeader extends "Sales Header"
             begin
                 //TLY-SD - 11/12/2026 - start - a temporary fix to allow for BC invoice validation but skip for NAV until we can turn TableRelation on
                 if (CopyStr(Rec."Original Invoice No.", 1, 1) = '9') and (StrLen(Rec."Original Invoice No.") = 6) then begin
-                    Message('This is a NAV invoice.');
+                    exit;
+                end else if Rec."Original Invoice No." = '' then begin
+                    exit;
                 end else begin
                     SalesInvHeader.Reset();
                     SalesInvHeader.SetRange("Sell-to Customer No.", Rec."Sell-to Customer No.");

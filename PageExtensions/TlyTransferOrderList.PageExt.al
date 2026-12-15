@@ -254,6 +254,26 @@ pageextension 55742 TlyTransferOrderList extends "Transfer Orders"
             //     end;
             // }
         }
+
+        modify("Create &Whse. Receipt")
+        {
+            Visible = false;
+        }
+
+        modify("Create Inventor&y Put-away/Pick")
+        {
+            Visible = false;
+        }
+
+        modify("Create Whse. S&hipment")
+        {
+            Visible = false;
+        }
+
+        modify("Get Bin Content")
+        {
+            Visible = false;
+        }
     }
 
     views

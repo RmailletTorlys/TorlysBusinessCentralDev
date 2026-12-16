@@ -1,9 +1,9 @@
-table 55101 "Tly Surfagest Merchant"
+table 55101 TlySurfagestMerchant
 {
     Caption = 'Surfagest Merchant';
     DataClassification = CustomerContent;
-    LookupPageId = "Tly Surfagest Merchant List";
-    DrillDownPageId = "Tly Surfagest Merchant List";
+    LookupPageId = TlySurfagestMerchantList;
+    DrillDownPageId = TlySurfagestMerchantList;
 
     fields
     {

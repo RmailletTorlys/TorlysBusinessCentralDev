@@ -4,11 +4,11 @@ pageextension 50011 TlyShipmentMethods extends "Shipment Methods"
     {
         addafter(Description)
         {
-            field("ONWATER In-Transit Code"; Rec."ONWATER In-Transit Code")
+            field("On Water In-Transit Code"; Rec."On Water In-Transit Code")
             {
                 ApplicationArea = All;
-                Caption = 'ONWATER In-Transit Code';
-                ToolTip = 'ONWATER In-Transit Code';
+                Caption = 'On Water In-Transit Code';
+                ToolTip = 'On Water In-Transit Code';
             }
         }
     }

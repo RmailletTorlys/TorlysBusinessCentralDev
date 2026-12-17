@@ -12,7 +12,7 @@
 // // TLY-SD - 11/30/2026 - dont show other location if inbounds
 
 
-// codeunit 52231 TlyNTNInventorySynch
+// codeunit 50231 TlyNTNInventorySynch
 // {
 //     Subtype = Normal;
 

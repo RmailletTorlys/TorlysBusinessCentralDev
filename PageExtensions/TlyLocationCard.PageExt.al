@@ -12,7 +12,7 @@ pageextension 55703 TlyLocationCard extends "Location Card"
             }
         }
 
-        addbefore("Do Not Use For Tax Calculation")
+        addbefore("Use As In-Transit")
         {
             field("Web Short Name - Secondary"; Rec."Web Short Name - Secondary")
             {

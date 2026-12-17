@@ -830,7 +830,7 @@ page 51029 TlyExecutiveStatistics
         FreightChargeGLAcct := '60700';
         FreightCostGLAcct := '60200';
         InventOnHandGLAcct := '13100';
-        InventInTransGLAcct := '13500';
+        InventInTransGLAcct := '13500|13550';
         ARGLAcctStart := '12000';
         ARGLAcctEnd := '12999';
         APGLAcctStart := '21000';
@@ -1291,7 +1291,7 @@ page 51029 TlyExecutiveStatistics
     var
         GLEntry: Record "G/L Entry";
     begin
-        GLEntry.SetRange("G/L Account No.", InventInTransGLAcct);
+        GLEntry.SetFilter("G/L Account No.", InventInTransGLAcct);
         GLEntry.SetRange("Posting Date", 0D, CurrMTDEnd);
         GLEntry.CalcSums(Amount);
         exit(GLEntry.Amount);
@@ -1301,7 +1301,7 @@ page 51029 TlyExecutiveStatistics
     var
         GLEntry: Record "G/L Entry";
     begin
-        GLEntry.SetRange("G/L Account No.", InventOnHandGLAcct);
+        GLEntry.SetFilter("G/L Account No.", InventOnHandGLAcct);
         GLEntry.SetRange("Posting Date", 0D, PrevMTDEnd);
         GLEntry.CalcSums(Amount);
         exit(GLEntry.Amount);

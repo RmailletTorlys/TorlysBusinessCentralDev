@@ -383,6 +383,26 @@ pageextension 55740 TlyTransferOrder extends "Transfer Order"
             //     end;
             // }
         }
+
+        modify("Create &Whse. Receipt")
+        {
+            Visible = false;
+        }
+
+        modify("Create Inventor&y Put-away/Pick")
+        {
+            Visible = false;
+        }
+
+        modify("Create Whse. S&hipment")
+        {
+            Visible = false;
+        }
+
+        modify("Get Bin Content")
+        {
+            Visible = false;
+        }
     }
 
     trigger OnAfterGetRecord()

@@ -399,6 +399,21 @@ pageextension 50050 TlyPurchOrder extends "Purchase Order"
                 RunPageLink = "Primary Key Field 2 Value" = field("No.");
             }
         }
+
+        modify("Create &Whse. Receipt")
+        {
+            Visible = false;
+        }
+
+        modify("Create Inventor&y Put-away/Pick")
+        {
+            Visible = false;
+        }
+
+        modify("Send Intercompany Purchase Order")
+        {
+            Visible = false;
+        }
     }
 
     var

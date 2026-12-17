@@ -1115,6 +1115,7 @@ pageextension 50042 TlySalesOrder extends "Sales Order"
                 end;
             }
         }
+
         addlast(Action96)
         {
             // action("Print Label")
@@ -1418,6 +1419,7 @@ pageextension 50042 TlySalesOrder extends "Sales Order"
         {
             Visible = false;
         }
+
         modify("Pick Instruction")
         {
             Visible = false;
@@ -1441,6 +1443,16 @@ pageextension 50042 TlySalesOrder extends "Sales Order"
                 if (Rec."Requested Delivery Date" = 0D) and (Rec."Location Code" = 'DIRECT') then
                     Error('Requested Delivery Date not selected');
             end;
+        }
+
+        modify("Create &Warehouse Shipment_Promoted")
+        {
+            Visible = false;
+        }
+
+        modify("Create Inventor&y Put-away/Pick_Promoted")
+        {
+            Visible = false;
         }
     }
 

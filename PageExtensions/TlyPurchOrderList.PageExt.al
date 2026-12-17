@@ -222,6 +222,19 @@ pageextension 59307 TlyPurchOrderList extends "Purchase Order List"
         }
     }
 
+    actions
+    {
+        modify("Create &Whse. Receipt")
+        {
+            Visible = false;
+        }
+
+        modify("Send IC Purchase Order")
+        {
+            Visible = false;
+        }
+    }
+
     trigger OnAfterGetRecord()
     var
         PurchLine: Record "Purchase Line";

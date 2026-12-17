@@ -321,6 +321,21 @@ pageextension 59305 TlySalesOrderList extends "Sales Order List"
 
     actions
     {
+        addafter("Print Confirmation_Promoted")
+        {
+            actionref(PrintLabel_Promoted; PrintLabel)
+            { }
+        }
+        addlast(Category_Category8)
+        {
+            actionref(B13Sales_Promoted; B13Sales)
+            { }
+            actionref(B13Purchase_Promoted; B13Purchase)
+            { }
+            actionref(SendEmailConfirmation_Promoted; SendEmailConfirmation)
+            { }
+        }
+
         addbefore(Category_New)
         {
             group("Credit Hold")
@@ -340,6 +355,154 @@ pageextension 59305 TlySalesOrderList extends "Sales Order List"
         {
             actionref(FullyAllocated_Promoted; FullyAllocated)
             { }
+        }
+
+        addbefore("Print Confirmation")
+        {
+            action(SendEmailConfirmation)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Email Confirmation';
+                Image = Email;
+
+                trigger OnAction()
+                var
+                    NTNOrderDetail: Record "NTN Web Order Detail";
+                    CustomReportSelection: Record "Custom Report Selection";
+                    SalesHeader: Record "Sales Header";
+                    ReportSelections: Record "Report Selections";
+                    EmailMsg: Codeunit "Email Message";
+                    Email: Codeunit "Email";
+                    TempBlobPDF: Codeunit "Temp Blob";
+                    TempBlobBody: Codeunit "Temp Blob";
+                    OutStr: OutStream;
+                    InStr: InStream;
+                    BodyInStream: InStream;
+                    RecipientList: List of [Text];
+                    EmailAddr: Text;
+                    CustEmailAddress250: Text[250];
+                    ReportID: Integer;
+                    BodyText: Text;
+                begin
+                    // 1. Get custom web order email address if it exists
+                    NTNOrderDetail.SetRange("No.", Rec."No.");
+                    if NTNOrderDetail.FindFirst() then begin
+                        EmailAddr := NTNOrderDetail."Web Customer E-mail";
+                    end;
+
+                    // 2. Fetch Customer Specific Layout Overrides
+                    CustomReportSelection.SetRange("Source Type", Database::Customer);
+                    CustomReportSelection.SetRange("Source No.", Rec."Sell-to Customer No.");
+                    CustomReportSelection.SetRange(Usage, CustomReportSelection.Usage::"S.Order");
+
+                    if CustomReportSelection.FindFirst() then begin
+                        if EmailAddr = '' then EmailAddr := CustomReportSelection."Send To Email";
+                        ReportID := CustomReportSelection."Report ID";
+                    end;
+
+                    // 3. Fallbacks if Custom Layout Settings are missing
+                    if EmailAddr = '' then EmailAddr := Rec."Sell-to E-Mail";
+                    if ReportID = 0 then ReportID := Report::"Standard Sales - Order Conf.";
+
+                    // Format variable to clean length for parameter reference
+                    CustEmailAddress250 := CopyStr(EmailAddr, 1, MaxStrLen(CustEmailAddress250));
+
+                    // 4. Handle multiple emails (split by semicolon)
+                    if EmailAddr.Contains(';') then
+                        RecipientList := EmailAddr.Split(';')
+                    else
+                        RecipientList.Add(EmailAddr);
+
+                    // 5. Generate the PDF Attachment
+                    SalesHeader.SetRange("Document Type", Rec."Document Type");
+                    SalesHeader.SetRange("No.", Rec."No.");
+                    TempBlobPDF.CreateOutStream(OutStr);
+                    Report.SaveAs(ReportID, '', ReportFormat::Pdf, OutStr, SalesHeader);
+                    TempBlobPDF.CreateInStream(InStr);
+
+                    // 6. Extract HTML Text Body Content from Report Layout Settings
+                    SalesHeader.Reset();
+                    // CRITICAL: Re-apply filters so the rendering engine knows exactly which document to process
+                    SalesHeader.SetRange("Document Type", Rec."Document Type");
+                    SalesHeader.SetRange("No.", Rec."No.");
+                    if SalesHeader.FindFirst() then; // Establish record pointer stability for the Variant parameter
+
+                    // This variable must be cleared before execution to prevent the platform fallback behavior
+                    BodyText := '';
+
+                    // Triggers the standard BC engine to compile your selected Word email layout
+                    if ReportSelections.GetEmailBodyTextForCust(
+                        TempBlobBody,
+                        ReportSelections.Usage::"S.Order",
+                        SalesHeader, // Passes the safely filtered record instance
+                        Rec."Sell-to Customer No.",
+                        CustEmailAddress250,
+                        BodyText
+                    ) then begin
+                        // Read generated content out from Blob stream into BodyText string variable
+                        TempBlobBody.CreateInStream(BodyInStream);
+                        BodyInStream.ReadText(BodyText);
+                    end;
+
+                    // Fallback protection if layout evaluation fails to return text content
+                    if BodyText = '' then
+                        BodyText := 'Please find your order confirmation attached.';
+
+                    // 7. Create Email with HTML Body content
+                    EmailMsg.Create(RecipientList, 'Order Confirmation ' + Rec."No.", BodyText, true);
+                    EmailMsg.AddAttachment('Order_' + Rec."No." + '.pdf', 'application/pdf', InStr);
+
+                    // 8. Open Editor
+                    Email.OpenInEditor(EmailMsg, Enum::"Email Scenario"::"Sales Order");
+                end;
+            }
+        }
+
+        addfirst("&Print")
+        {
+            action(PrintLabel)
+            {
+                ApplicationArea = Warehouse;
+                Caption = 'Print Label';
+                Image = Print;
+                ToolTip = 'Print label for the sales order.';
+                trigger OnAction()
+                var
+                    SalesHeader: Record "Sales Header";
+                    TorlysDocPrint: Codeunit TlyDocumentPrint;
+                begin
+                    TorlysDocPrint.PrintSalesOrderLabel(Rec);
+                end;
+            }
+        }
+
+        addlast("&Print")
+        {
+
+            action(B13Sales)
+            {
+                Caption = 'Print B13 Sales';
+                Image = Print;
+                ApplicationArea = Basic, Suite;
+                trigger OnAction()
+                var
+                    TorlysDocPrint: Codeunit TlyDocumentPrint;
+                begin
+                    TorlysDocPrint.PrintB13SalesFromSO(Rec);
+                end;
+            }
+            action(B13Purchase)
+            {
+                Caption = 'Print B13 Purchase';
+                Image = Print;
+                ApplicationArea = Basic, Suite;
+                trigger OnAction()
+                var
+                    TorlysDocPrint: Codeunit TlyDocumentPrint;
+                begin
+                    TorlysDocPrint.PrintB13PurchaseFromSO(Rec);
+                end;
+            }
         }
 
         addfirst("F&unctions")
@@ -399,6 +562,36 @@ pageextension 59305 TlySalesOrderList extends "Sales Order List"
                     Rec.MarkedOnly(true);
                 end;
             }
+        }
+
+        modify("Email Confirmation")
+        {
+            Visible = false;
+        }
+
+        modify(AttachAsPDF)
+        {
+            Visible = false;
+        }
+
+        modify("Create &Warehouse Shipment")
+        {
+            Visible = false;
+        }
+
+        modify("Create Inventor&y Put-away/Pick")
+        {
+            Visible = false;
+        }
+
+        modify("Work Order")
+        {
+            Visible = false;
+        }
+
+        modify("Pick Instruction")
+        {
+            Visible = false;
         }
     }
 

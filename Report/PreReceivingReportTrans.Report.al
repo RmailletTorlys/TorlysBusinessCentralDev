@@ -137,8 +137,19 @@ report 50019 "Receiving Report - Trans"
                         QtyCase := "Transfer Line"."Quantity Case";
                         QtyPallet := "Transfer Line"."Quantity Pallet";
                         QtyBase := "Transfer Line"."Quantity (Base)";
-                        If (QtyCase = 0) and (QtyPallet = 0) then
-                            QtyBase := Quantity;
+
+                        if Item.Get("Transfer Line"."Item No.") then
+                            if Item."Base Unit of Measure" = 'ROLL' then
+                                if ItemUoM.Get(Item."No.", 'PALLET') then begin
+                                    QtyPerPallet := ItemUoM."Qty. per Unit of Measure";   // 40
+                                    if QtyPerPallet > 0 then begin
+                                        QtyCase := 0;
+                                        QtyPallet := Round("Transfer Line"."Quantity (Base)" / QtyPerPallet, 1, '<');
+                                        QtyBase := "Transfer Line"."Quantity (Base)" - (QtyPallet * QtyPerPallet);
+                                    end;
+                                end;
+                        //     If (QtyCase = 0) and (QtyPallet = 0) then
+                        //         QtyBase := Quantity;
                     end;
 
                     Item.Get("Transfer Line"."Item No.");
@@ -222,4 +233,6 @@ report 50019 "Receiving Report - Trans"
         AppointmentDate: Date;
         ApointmentTime: Time;
         AppointmentAt: DateTime;
+        ItemUoM: Record "Item Unit of Measure";
+        QtyPerPallet: Decimal;
 }

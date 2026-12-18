@@ -1031,6 +1031,7 @@ pageextension 50030 TlyItemCard extends "Item Card"
                 CurrPage.Editable := true;
         end;
 
+        Rec.FilterGroup(2);
         Rec.SetRange(Rec."90D Filter", WorkDate() - 91, WorkDate());
     end;
 

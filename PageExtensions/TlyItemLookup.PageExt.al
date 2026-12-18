@@ -178,6 +178,7 @@ pageextension 50032 TlyItemLookup extends "Item Lookup"
 
     trigger OnOpenPage()
     begin
+        Rec.FilterGroup(2);
         Rec.SetRange(Rec."90D Filter", WorkDate() - 91, WorkDate());
     end;
 }

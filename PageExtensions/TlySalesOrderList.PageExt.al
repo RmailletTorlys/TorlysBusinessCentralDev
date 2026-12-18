@@ -588,11 +588,6 @@ pageextension 59305 TlySalesOrderList extends "Sales Order List"
         {
             Visible = false;
         }
-
-        modify("Pick Instruction")
-        {
-            Visible = false;
-        }
     }
 
     views

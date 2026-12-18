@@ -559,6 +559,7 @@ pageextension 50022 TlyCustomerList extends "Customer List"
     }
     trigger OnOpenPage()
     begin
+        Rec.FilterGroup(2);
         Rec.SetRange(Rec."Bucket 1 Filter", WorkDate() - 30, WorkDate() - 1);
         Rec.SetRange(Rec."Bucket 2 Filter", WorkDate() - 60, WorkDate() - 31);
         Rec.SetRange(Rec."Bucket 3 Filter", WorkDate() - 90, WorkDate() - 61);

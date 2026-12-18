@@ -1420,18 +1420,16 @@ pageextension 50042 TlySalesOrder extends "Sales Order"
             Visible = false;
         }
 
-        modify("Pick Instruction")
-        {
-            Visible = false;
-        }
         modify(AttachAsPDF)
         {
             Visible = false;
         }
+
         modify("Work Order")
         {
             Visible = false;
         }
+
         modify(Release)
         {
             trigger OnBeforeAction()
@@ -1445,12 +1443,12 @@ pageextension 50042 TlySalesOrder extends "Sales Order"
             end;
         }
 
-        modify("Create &Warehouse Shipment_Promoted")
+        modify("Create &Warehouse Shipment")
         {
             Visible = false;
         }
 
-        modify("Create Inventor&y Put-away/Pick_Promoted")
+        modify("Create Inventor&y Put-away/Pick")
         {
             Visible = false;
         }

@@ -1,8 +1,8 @@
-page 55101 "Tly Surfagest Merchant List"
+page 55101 TlySurfagestMerchantList
 {
     Caption = 'Surfagest Merchants';
     PageType = List;
-    SourceTable = "Tly Surfagest Merchant";
+    SourceTable = TlySurfagestMerchant;
     ApplicationArea = All;
     UsageCategory = Lists;
 

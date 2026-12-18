@@ -110,9 +110,23 @@ report 50025 "Receiving Report PO"
                     QtyCase := "Purchase Line"."Quantity Case";
                     QtyPallet := "Purchase Line"."Quantity Pallet";
                     QtyBase := "Purchase Line"."Quantity (Base)";
-                    If (QtyCase = 0) and (QtyPallet = 0) then
-                        QtyBase := Quantity;
+
+                    if "Purchase Line".Type = "Purchase Line".Type::Item then
+                        if Item.Get("Purchase Line"."No.") then
+                            if Item."Base Unit of Measure" = 'ROLL' then
+                                if ItemUoM.Get(Item."No.", 'PALLET') then begin
+                                    QtyPerPallet := ItemUoM."Qty. per Unit of Measure";
+                                    if QtyPerPallet > 0 then begin
+                                        QtyCase := 0;
+                                        QtyPallet := Round("Purchase Line"."Quantity (Base)" / QtyPerPallet, 1, '<');
+                                        QtyBase := "Purchase Line"."Quantity (Base)";
+                                    end;
+                                end;
                 end;
+                itemno := "Purchase Line"."No.";
+                //     If (QtyCase = 0) and (QtyPallet = 0) then
+                //         QtyBase := Quantity;
+                // end;
                 itemno := "Purchase Line"."No.";
 
                 Item.Get("Purchase Line"."No.");
@@ -188,4 +202,6 @@ report 50025 "Receiving Report PO"
         PalletQty: Integer;
         CommentLabel: Text;
         Grouped: Boolean;
+        ItemUoM: Record "Item Unit of Measure";
+        QtyPerPallet: Decimal;
 }

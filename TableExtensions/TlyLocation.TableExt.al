@@ -7,5 +7,11 @@ tableextension 50014 TlyLocation extends Location
             Caption = 'Sort Order';
             ToolTip = 'Sort Order';
         }
+
+        field(50002; "Web Short Name - Secondary"; Text[30])
+        {
+            Caption = 'Web Short Name - Secondary';
+            ToolTip = 'Web Short Name - Secondary';
+        }
     }
 }

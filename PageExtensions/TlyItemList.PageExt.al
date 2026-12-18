@@ -789,6 +789,7 @@ pageextension 50031 TlyItemList extends "Item List"
 
     trigger OnOpenPage()
     begin
+        Rec.FilterGroup(2);
         Rec.SetRange(Rec."90D Filter", WorkDate() - 91, WorkDate());
     end;
 

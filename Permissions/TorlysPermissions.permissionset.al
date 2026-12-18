@@ -1,5 +1,4 @@
 namespace TORLYS;
-using Microsoft.Sales.History;
 
 permissionset 50000 TorlysPermissions
 {
@@ -38,7 +37,7 @@ permissionset 50000 TorlysPermissions
         tabledata TlySCACCodes = RIMD,
         tabledata TlySalesRepBuffer = RIMD,
         tabledata TlyFlowApproverLog = RIMD,
-        tabledata "Tly Surfagest Merchant" = RIMD,
+        tabledata TlySurfagestMerchant = RIMD,
         table TlyBillOfLadingHeader = X,
         table TlyBillOfLadingLine = X,
         table TlyFreightZone = X,
@@ -72,7 +71,7 @@ permissionset 50000 TorlysPermissions
         table TlySCACCodes = X,
         table TlySalesRepBuffer = X,
         table TlyFlowApproverLog = X,
-        table "Tly Surfagest Merchant" = X,
+        table TlySurfagestMerchant = X,
         codeunit TlyPriceAssetSalesPriceCode = X,
         codeunit TlyPriceSourceSalesPriceCode = X,
         codeunit TlyPriceListSalesTriggers = X,

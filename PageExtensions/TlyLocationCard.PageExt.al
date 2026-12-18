@@ -11,5 +11,15 @@ pageextension 55703 TlyLocationCard extends "Location Card"
                 ApplicationArea = All;
             }
         }
+
+        addbefore("Use As In-Transit")
+        {
+            field("Web Short Name - Secondary"; Rec."Web Short Name - Secondary")
+            {
+                Caption = 'Web Short Name - Secondary';
+                ToolTip = 'Web Short Name - Secondary';
+                ApplicationArea = All;
+            }
+        }
     }
 }

@@ -134,6 +134,22 @@ page 51025 TlyCustomerDisplays
                     Editable = false;
                 }
 
+                field("Channel"; Rec."Channel")
+                {
+                    Caption = 'Channel';
+                    ApplicationArea = All;
+                    // Visible = false;
+                    Editable = false;
+                }
+
+                field("Buying Group"; Rec."Buying Group")
+                {
+                    Caption = 'Buying Group';
+                    ApplicationArea = All;
+                    // Visible = false;
+                    Editable = false;
+                }
+
                 field("Display Type"; Rec."Display Type")
                 {
                     ApplicationArea = All;
@@ -157,6 +173,32 @@ page 51025 TlyCustomerDisplays
                     ApplicationArea = All;
                     ToolTip = 'Specifies the comments.';
                 }
+            }
+        }
+    }
+
+    actions
+    {
+        area(Promoted)
+        {
+            actionref(DisplayReport_Promoted; DisplayReport)
+            { }
+        }
+
+        area(Navigation)
+        {
+            action(DisplayReport)
+            {
+                ApplicationArea = Basic, Suite;
+                ToolTip = 'Display Report';
+                Caption = 'Display Report';
+                Image = Database;
+                trigger OnAction()
+                begin
+                    Rec.SetRange("Customer No.", Rec."Customer No.");
+                    Rec.SetRange("Ship-to Code", Rec."Ship-to Code");
+                    Report.RunModal(50041, true, false, Rec)
+                end;
             }
         }
     }

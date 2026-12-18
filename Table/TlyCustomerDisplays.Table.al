@@ -131,13 +131,21 @@ table 51060 TlyCustomerDisplays
             CalcFormula = lookup("Ship-to Address"."Location Code" where("Code" = field("Ship-to Code")));
         }
 
-        //      field(19; "Channel"; Code[20])
-        // {
-        //     Caption = 'Power Up Level';
-        //     Editable = false;
-        //     FieldClass = FlowField;
-        //     CalcFormula = lookup(Customer."Channel Code" where("No." = field("Customer No.")));
-        // }
+        field(19; "Channel"; Code[20])
+        {
+            Caption = 'Channel';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup("Default Dimension"."Dimension Value Code" where("No." = field("Customer No."), "Dimension Code" = filter('CHANNEL')));
+        }
+
+        field(20; "Buying Group"; Code[20])
+        {
+            Caption = 'Buying Group';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup("Default Dimension"."Dimension Value Code" where("No." = field("Customer No."), "Dimension Code" = filter('BUYING GROUP')));
+        }
     }
 
     keys

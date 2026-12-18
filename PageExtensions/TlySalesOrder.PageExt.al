@@ -140,7 +140,8 @@ pageextension 50042 TlySalesOrder extends "Sales Order"
                 ToolTip = 'Requested Shipment Date';
                 ApplicationArea = All;
                 Importance = Additional;
-                // ShowMandatory = (Rec."Location Code" <> 'DIRECT');
+                Editable = Rec."Location Code" <> 'DIRECT'; //TLY-SD - 12/18/2026 - request from KM
+                ShowMandatory = Rec."Location Code" <> 'DIRECT'; //TLY-SD - 12/18/2026 - makes sense to me
                 trigger OnValidate()
                 begin
                     if (Rec."Requested Shipment Date" = 0D) and (Rec.Status = Rec.Status::Released) and (Rec."Location Code" <> 'DIRECT') then
@@ -653,8 +654,9 @@ pageextension 50042 TlySalesOrder extends "Sales Order"
 
         modify("Requested Delivery Date")
         {
-            // ShowMandatory = Rec."Location Code" = 'DIRECT';
+            ShowMandatory = Rec."Location Code" = 'DIRECT'; //TLY-SD - 12/18/2026 - makes sense to me
             Importance = Additional;
+            Editable = Rec."Location Code" = 'DIRECT'; //TLY-SD - 12/18/2026 - makes sense to me
             trigger OnBeforeValidate()
             begin
                 if (Rec."Requested Delivery Date" = 0D) and (Rec.Status = Rec.Status::Released) and (Rec."Location Code" = 'DIRECT') then

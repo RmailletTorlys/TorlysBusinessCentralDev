@@ -1,5 +1,4 @@
 namespace TORLYS;
-using Microsoft.Sales.History;
 
 permissionset 50000 TorlysPermissions
 {
@@ -77,6 +76,7 @@ permissionset 50000 TorlysPermissions
         codeunit TlyPriceSourceSalesPriceCode = X,
         codeunit TlyPriceListSalesTriggers = X,
         codeunit TlyPriceSalesLineWithPrice = X,
+        codeunit "Tly Surfagest Catalog" = X,
         // codeunit TlyPriceCalcBufferMgt = X, //TLY-SD - 09/29/2026 - discontinued
         // codeunit TlyPriceCodeSourcePriceCalc = X, //TLY-SD - 09/29/2026 - discontinued
         // page CustomerSalesPriceListsLookup = X,

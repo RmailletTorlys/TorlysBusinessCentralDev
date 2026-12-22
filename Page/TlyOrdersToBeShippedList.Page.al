@@ -1928,7 +1928,7 @@ page 52001 TlyOrdersToBeShippedList
         Clear(ShipmentWeight);
         ShipmentLine.Reset();
         ShipmentLine.SetRange("Document No.", Rec."Last Shipping No.");
-        if ShipmentLine.Find('-') THEN
+        if ShipmentLine.Find('-') then
             repeat
                 ShipmentWeight := ShipmentWeight + (ShipmentLine."Quantity" * ShipmentLine."Net Weight");
             until ShipmentLine.Next() = 0;

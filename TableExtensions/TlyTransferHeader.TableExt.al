@@ -8,6 +8,30 @@ tableextension 55740 TlyTransferHeader extends "Transfer Header"
         {
             Caption = 'Transfer Type';
             DataClassification = CustomerContent;
+            trigger OnValidate()
+            //TLY-SD - 12/22/2026 - bring over Ship Method if Supplier Purchase so can choose correct in-transit location
+            var
+                Container: Record "TPS CMG Container Header";
+                ShipMethod: Record "Shipment Method";
+            begin
+                if Rec."Transfer Type" = Rec."Transfer Type"::"Supplier Purchase" then begin
+                    Container.Reset();
+                    Container.SetRange("No.", Rec."TPS CMG Container No.");
+                    if Container.Find('-') then begin
+                        Rec."Shipment Method Code" := Container."Shipment Method Code";
+                        Rec.Modify(true);
+                        ShipMethod.Reset();
+                        ShipMethod.SetRange(Code, Rec."Shipment Method Code");
+                        if ShipMethod.Find('-') then begin
+                            Rec.Validate("In-Transit Code", ShipMethod."On Water In-Transit Code");
+                            Rec.Modify(true);
+                        end;
+                    end;
+                end else begin
+                    Rec."Shipment Method Code" := '';
+                    Rec.Modify(true);
+                end;
+            end;
         }
 
         field(50002; "Picked By"; Code[20])

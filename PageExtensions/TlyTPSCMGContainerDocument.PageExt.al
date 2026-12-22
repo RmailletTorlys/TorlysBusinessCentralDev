@@ -556,6 +556,11 @@ pageextension 59740 TlyTPSCMGContainerDocument extends "TPS CMG Container Docume
             Visible = false;
         }
 
+        modify("&Whse. Receipts_Promoted")
+        {
+            Visible = false;
+        }
+
         modify(ShipContainer)
         {
             Visible = Rec."Location Code" <> 'DIRECT';

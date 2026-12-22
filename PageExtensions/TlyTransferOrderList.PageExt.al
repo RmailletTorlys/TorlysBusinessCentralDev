@@ -63,6 +63,12 @@ pageextension 55742 TlyTransferOrderList extends "Transfer Orders"
                 ApplicationArea = All;
                 Editable = false;
             }
+        }
+
+        moveafter("Container No."; "Shipment Method Code")
+
+        addafter("Shipment Method Code")
+        {
             field("Completely Shipped"; Rec."Completely Shipped")
             {
                 Caption = 'Completely Shipped';
@@ -197,6 +203,11 @@ pageextension 55742 TlyTransferOrderList extends "Transfer Orders"
         modify("Shipping Agent Code")
         {
             visible = true;
+        }
+
+        modify("Shipment Method Code")
+        {
+            Visible = true;
         }
     }
 

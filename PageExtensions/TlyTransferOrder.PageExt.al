@@ -92,7 +92,7 @@ pageextension 55740 TlyTransferOrder extends "Transfer Order"
             }
         }
 
-        moveafter("Container No."; Status)
+        moveafter("Container No."; "Shipment Method Code", Status)
 
         addafter(Status)
         {
@@ -228,6 +228,11 @@ pageextension 55740 TlyTransferOrder extends "Transfer Order"
         {
             // ShowMandatory = true; //TLY-SD - 04/02/2026 - removed per KM
             Editable = true;
+        }
+
+        modify("Shipment Method Code")
+        {
+            Editable = false;
         }
     }
 

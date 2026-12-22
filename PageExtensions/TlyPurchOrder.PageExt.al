@@ -366,6 +366,9 @@ pageextension 50050 TlyPurchOrder extends "Purchase Order"
 
         addlast(Category_Category8)
         {
+            actionref(MarkAsTPSInventoryItem_Promoted; MarkAsTPSInventoryItem)
+            { }
+
             actionref(ChangeLog_Promoted; ChangeLog)
             { }
         }
@@ -389,6 +392,32 @@ pageextension 50050 TlyPurchOrder extends "Purchase Order"
 
         addfirst("F&unctions")
         {
+            action(MarkAsTPSInventoryItem)
+            {
+                Caption = 'Mark As TPS Inventory Item';
+                ToolTip = 'Mark As TPS Inventory Item';
+                ApplicationArea = All;
+                Image = MakeAgreement;
+                trigger OnAction()
+                var
+                    PurchLine: Record "Purchase Line";
+                begin
+                    PurchLine.Reset();
+                    PurchLine.SetRange("Document No.", Rec."No.");
+                    PurchLine.SetFilter(Type, 'Item');
+                    PurchLine.SetRange("TPS CMG Inventory Item", false);
+                    if PurchLine.FindSet() then begin
+                        repeat
+                            PurchLine.Validate("TPS CMG Inventory Item", true);
+                            PurchLine.Modify(true);
+                            Message('Item # %1 (line # %2) now marked as TPS CMG Inventory Item.', PurchLine."No.", PurchLine."Line No.");
+                        until PurchLine.Next() = 0;
+                    end else begin
+                        Message('No changes made, all lines already marked as TPS CMG Inventory Item.');
+                    end;
+                end;
+            }
+
             action(ChangeLog)
             {
                 Caption = 'Change Log';

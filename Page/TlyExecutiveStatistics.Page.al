@@ -721,7 +721,58 @@ page 51029 TlyExecutiveStatistics
                                 Page.Run(516, SalesLine);
                             end;
                         }
+                        field(ShipDatePast; GetShipDatePast())
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Shipment Date Past $';
+                            ToolTip = 'Shipment Date Past $';
+                            Editable = false;
+                            trigger OnDrillDown()
+                            var
+                                SalesLine: Record "Sales Line";
+                            begin
+                                SalesLine.Reset;
+                                SalesLine.SetFilter("Outstanding Quantity", '>0');
+                                SalesLine.SetRange("Shipment Date", ShipDatePastStart, ShipDatePastEnd);
+                                Page.Run(516, SalesLine);
+                            end;
+                        }
+
+                        field(ShipDate30D; GetShipDate30D())
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Shipment Date Next 30D $';
+                            ToolTip = 'Shipment Date Next 30D $';
+                            Editable = false;
+                            trigger OnDrillDown()
+                            var
+                                SalesLine: Record "Sales Line";
+                            begin
+                                SalesLine.Reset;
+                                SalesLine.SetFilter("Outstanding Quantity", '>0');
+                                SalesLine.SetRange("Shipment Date", ShipDate30DStart, ShipDate30DEnd);
+                                Page.Run(516, SalesLine);
+                            end;
+                        }
+
+                        field(ShipDateFuture; GetShipDateFuture())
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Shipment Date Future $';
+                            ToolTip = 'Shipment Date Future $';
+                            Editable = false;
+                            trigger OnDrillDown()
+                            var
+                                SalesLine: Record "Sales Line";
+                            begin
+                                SalesLine.Reset;
+                                SalesLine.SetFilter("Outstanding Quantity", '>0');
+                                SalesLine.SetRange("Shipment Date", ShipDateFutureStart, ShipDateFutureEnd);
+                                Page.Run(516, SalesLine);
+                            end;
+                        }
                     }
+
                     group(PurchaseOrders)
                     {
                         Caption = 'Purchase Orders';
@@ -755,26 +806,155 @@ page 51029 TlyExecutiveStatistics
                                 Page.Run(518, PurchLine);
                             end;
                         }
+
+                        field(ReceiptDatePast; GetReceiptDatePast())
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Receipt Date Past $';
+                            ToolTip = 'Receipt Date Past $';
+                            Editable = false;
+                            trigger OnDrillDown()
+                            var
+                                PurchLine: Record "Purchase Line";
+                            begin
+                                PurchLine.Reset;
+                                PurchLine.SetFilter("Outstanding Quantity", '>0');
+                                PurchLine.SetRange("Expected Receipt Date", ShipDatePastStart, ShipDatePastEnd);
+                                Page.Run(518, PurchLine);
+                            end;
+                        }
+
+                        field(ReceiptDate30D; GetReceiptDate30D())
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Receipt Date Next 30D $';
+                            ToolTip = 'Receipt Date Next 30D $';
+                            Editable = false;
+                            trigger OnDrillDown()
+                            var
+                                PurchLine: Record "Purchase Line";
+                            begin
+                                PurchLine.Reset;
+                                PurchLine.SetFilter("Outstanding Quantity", '>0');
+                                PurchLine.SetRange("Expected Receipt Date", ShipDate30DStart, ShipDate30DEnd);
+                                Page.Run(518, PurchLine);
+                            end;
+                        }
+
+                        field(ReceiptDateFuture; GetReceiptDateFuture())
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Receipt Date Future $';
+                            ToolTip = 'Receipt Date Future $';
+                            Editable = false;
+                            trigger OnDrillDown()
+                            var
+                                PurchLine: Record "Purchase Line";
+                            begin
+                                PurchLine.Reset;
+                                PurchLine.SetFilter("Outstanding Quantity", '>0');
+                                PurchLine.SetRange("Expected Receipt Date", ShipDateFutureStart, ShipDateFutureEnd);
+                                Page.Run(518, PurchLine);
+                            end;
+                        }
                     }
                     group(AccountsReceivable)
                     {
                         Caption = 'Accounts Receivable';
-                        field(OpenAR; GetOpenAR())
+
+                        field(OpenAR; '$' + Format(GetOpenAR()))
                         {
                             ApplicationArea = All;
-                            Caption = 'AR Balance $';
-                            ToolTip = 'AR Balance $';
+                            Caption = 'AR Balance (total)';
+                            ToolTip = 'AR Balance (total)';
+                            Editable = false;
+                        }
+                        field(OpenARCurrent; '$' + Format(GetOpenARCurrent()) + ' (' + Format((GetOpenARCurrent() / GetOpenAR()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AR Balance (current)';
+                            ToolTip = 'AR Balance (current)';
+                            Editable = false;
+                        }
+                        field(OpenARBucket1; '$' + Format(GetOpenARBucket1()) + ' (' + Format((GetOpenARBucket1() / GetOpenAR()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AR Balance (1-30D)';
+                            ToolTip = 'AR Balance (1-30D)';
+                            Editable = false;
+                        }
+
+                        field(OpenARBucket2; '$' + Format(GetOpenARBucket2()) + ' (' + Format((GetOpenARBucket2() / GetOpenAR()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AR Balance (31-60D)';
+                            ToolTip = 'AR Balance (31-60D)';
+                            Editable = false;
+                        }
+
+                        field(OpenARBucket3; '$' + Format(GetOpenARBucket3()) + ' (' + Format((GetOpenARBucket3() / GetOpenAR()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AR Balance (61-90D)';
+                            ToolTip = 'AR Balance (61-90D)';
+                            Editable = false;
+                        }
+
+                        field(OpenARBucket4; '$' + Format(GetOpenARBucket4()) + ' (' + Format((GetOpenARBucket4() / GetOpenAR()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AR Balance (91D+)';
+                            ToolTip = 'AR Balance (91D+)';
                             Editable = false;
                         }
                     }
                     group(AccountsPayable)
                     {
                         Caption = 'Accounts Payable';
-                        field(OpenAP; GetOpenAP())
+
+                        field(OpenAP; '$' + Format(GetOpenAP()))
                         {
                             ApplicationArea = All;
-                            Caption = 'AP Balance $';
-                            ToolTip = 'AP Balance $';
+                            Caption = 'AP Balance (total)';
+                            ToolTip = 'AP Balance (total)';
+                            Editable = false;
+                        }
+                        field(OpenAPCurrent; '$' + Format(GetOpenAPCurrent()) + ' (' + Format((GetOpenAPCurrent() / GetOpenAP()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AP Balance (current)';
+                            ToolTip = 'AP Balance (current)';
+                            Editable = false;
+                        }
+                        field(OpenAPBucket1; '$' + Format(GetOpenAPBucket1()) + ' (' + Format((GetOpenAPBucket1() / GetOpenAP()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AP Balance (1-30D)';
+                            ToolTip = 'AP Balance (1-30D)';
+                            Editable = false;
+                        }
+
+                        field(OpenAPBucket2; '$' + Format(GetOpenAPBucket2()) + ' (' + Format((GetOpenAPBucket2() / GetOpenAP()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AP Balance (31-60D)';
+                            ToolTip = 'AP Balance (31-60D)';
+                            Editable = false;
+                        }
+
+                        field(OpenAPBucket3; '$' + Format(GetOpenAPBucket3()) + ' (' + Format((GetOpenAPBucket3() / GetOpenAP()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AP Balance (61-90D)';
+                            ToolTip = 'AP Balance (61-90D)';
+                            Editable = false;
+                        }
+
+                        field(OpenAPBucket4; '$' + Format(GetOpenAPBucket4()) + ' (' + Format((GetOpenAPBucket4() / GetOpenAP()) * 100, 0, '<Precision,1:1><Standard Format,0>') + '%)')
+                        {
+                            ApplicationArea = All;
+                            Caption = 'AP Balance (91D+)';
+                            ToolTip = 'AP Balance (91D+)';
                             Editable = false;
                         }
                     }
@@ -789,8 +969,24 @@ page 51029 TlyExecutiveStatistics
         FreightCostGLAcct: Code[20];
         InventOnHandGLAcct: Code[20];
         InventInTransGLAcct: Code[20];
+        ShipDatePastStart: Date;
+        ShipDatePastEnd: Date;
+        ShipDate30DStart: Date;
+        ShipDate30DEnd: Date;
+        ShipDateFutureStart: Date;
+        ShipDateFutureEnd: Date;
         ARGLAcctStart: Code[20];
         ARGLAcctEnd: Code[20];
+        ARCurrentStart: Date;
+        ARCurrentEnd: Date;
+        ARBucket1Start: Date;
+        ARBucket1End: Date;
+        ARBucket2Start: Date;
+        ARBucket2End: Date;
+        ARBucket3Start: Date;
+        ARBucket3End: Date;
+        ARBucket4Start: Date;
+        ARBucket4End: Date;
         APGLAcctStart: Code[20];
         APGLAcctEnd: Code[20];
         CurrMTDStart: Date;
@@ -831,8 +1027,24 @@ page 51029 TlyExecutiveStatistics
         FreightCostGLAcct := '60200';
         InventOnHandGLAcct := '13100';
         InventInTransGLAcct := '13500|13550';
-        ARGLAcctStart := '12000';
-        ARGLAcctEnd := '12999';
+        ShipDatePastStart := 0D;
+        ShipDatePastEnd := WorkDate() - 1;
+        ShipDate30DStart := WorkDate();
+        ShipDate30DEnd := WorkDate() + 30;
+        ShipDateFutureStart := WorkDate() + 31;
+        ShipDateFutureEnd := 20441212D;
+        ARGLAcctStart := '12100';
+        ARGLAcctEnd := '12300';
+        ARCurrentStart := WorkDate();
+        ARCurrentEnd := 20441212D;
+        ARBucket1Start := WorkDate() - 30;
+        ARBucket1End := WorkDate() - 1;
+        ARBucket2Start := WorkDate() - 60;
+        ARBucket2End := WorkDate() - 31;
+        ARBucket3Start := WorkDate() - 90;
+        ARBucket3End := WorkDate() - 61;
+        ARBucket4Start := 0D;
+        ARBucket4End := WorkDate() - 91;
         APGLAcctStart := '21000';
         APGLAcctEnd := '21999';
 
@@ -1345,6 +1557,42 @@ page 51029 TlyExecutiveStatistics
     //////////////////////// Open Sales Orders - end ////////////////////////
 
 
+    //////////////////////// Shipment Date - start ////////////////////////
+    procedure GetShipDatePast(): Decimal
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.SetFilter("Document Type", 'Order');
+        SalesLine.SetFilter("Sell-to Customer No.", '<>Y-J1000&<>Y-X1000');
+        SalesLine.SetRange("Shipment Date", ShipDatePastStart, ShipDatePastEnd);
+        SalesLine.CalcSums("Outstanding Amount (LCY)");
+        exit(SalesLine."Outstanding Amount (LCY)");
+    end;
+
+    procedure GetShipDate30D(): Decimal
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.SetFilter("Document Type", 'Order');
+        SalesLine.SetFilter("Sell-to Customer No.", '<>Y-J1000&<>Y-X1000');
+        SalesLine.SetRange("Shipment Date", ShipDate30DStart, ShipDate30DEnd);
+        SalesLine.CalcSums("Outstanding Amount (LCY)");
+        exit(SalesLine."Outstanding Amount (LCY)");
+    end;
+
+    procedure GetShipDateFuture(): Decimal
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.SetFilter("Document Type", 'Order');
+        SalesLine.SetFilter("Sell-to Customer No.", '<>Y-J1000&<>Y-X1000');
+        SalesLine.SetRange("Shipment Date", ShipDateFutureStart, ShipDateFutureEnd);
+        SalesLine.CalcSums("Outstanding Amount (LCY)");
+        exit(SalesLine."Outstanding Amount (LCY)");
+    end;
+    //////////////////////// Shipment Date - end ////////////////////////
+
+
     //////////////////////// Received Not Invoiced - start ////////////////////////
     procedure GetReceivedNotInvoiced(): Decimal
     var
@@ -1371,6 +1619,39 @@ page 51029 TlyExecutiveStatistics
     //////////////////////// Open Purchase Orders - end ////////////////////////
 
 
+    //////////////////////// Receipt Date - start ////////////////////////
+    procedure GetReceiptDatePast(): Decimal
+    var
+        PurchLine: Record "Purchase Line";
+    begin
+        PurchLine.SetFilter("Document Type", 'Order');
+        PurchLine.SetRange("Expected Receipt Date", ShipDatePastStart, ShipDatePastEnd);
+        PurchLine.CalcSums("Outstanding Amount (LCY)");
+        exit(PurchLine."Outstanding Amount (LCY)");
+    end;
+
+    procedure GetReceiptDate30D(): Decimal
+    var
+        PurchLine: Record "Purchase Line";
+    begin
+        PurchLine.SetFilter("Document Type", 'Order');
+        PurchLine.SetRange("Expected Receipt Date", ShipDate30DStart, ShipDate30DEnd);
+        PurchLine.CalcSums("Outstanding Amount (LCY)");
+        exit(PurchLine."Outstanding Amount (LCY)");
+    end;
+
+    procedure GetReceiptDateFuture(): Decimal
+    var
+        PurchLine: Record "Purchase Line";
+    begin
+        PurchLine.SetFilter("Document Type", 'Order');
+        PurchLine.SetRange("Expected Receipt Date", ShipDateFutureStart, ShipDateFutureEnd);
+        PurchLine.CalcSums("Outstanding Amount (LCY)");
+        exit(PurchLine."Outstanding Amount (LCY)");
+    end;
+    //////////////////////// Receipt Date - end ////////////////////////
+
+
     //////////////////////// Open Accounts Receivable - start ////////////////////////
     procedure GetOpenAR(): Decimal
     var
@@ -1379,6 +1660,81 @@ page 51029 TlyExecutiveStatistics
         GLEntry.SetRange("G/L Account No.", ARGLAcctStart, ARGLAcctEnd);
         GLEntry.CalcSums(Amount);
         exit(GLEntry.Amount);
+    end;
+
+    procedure GetOpenARCurrent(): Decimal
+    var
+        CustLedg: Record "Cust. Ledger Entry";
+        CurrentBalance: Decimal;
+    begin
+        CustLedg.SetRange("Due Date", ARCurrentStart, ARCurrentEnd);
+        if CustLedg.FindSet() then begin
+            repeat
+                CustLedg.CalcFields("Remaining Amt. (LCY)");
+                CurrentBalance := CurrentBalance + CustLedg."Remaining Amt. (LCY)";
+            until CustLedg.Next() = 0;
+            exit(CurrentBalance);
+        end;
+    end;
+
+    procedure GetOpenARBucket1(): Decimal
+    var
+        CustLedg: Record "Cust. Ledger Entry";
+        Bucket1Balance: Decimal;
+    begin
+        CustLedg.SetRange("Due Date", ARBucket1Start, ARBucket1End);
+        if CustLedg.FindSet() then begin
+            repeat
+                CustLedg.CalcFields("Remaining Amt. (LCY)");
+                Bucket1Balance := Bucket1Balance + CustLedg."Remaining Amt. (LCY)";
+            until CustLedg.Next() = 0;
+            exit(Bucket1Balance);
+        end;
+    end;
+
+    procedure GetOpenARBucket2(): Decimal
+    var
+        CustLedg: Record "Cust. Ledger Entry";
+        Bucket2Balance: Decimal;
+    begin
+        CustLedg.SetRange("Due Date", ARBucket2Start, ARBucket2End);
+        if CustLedg.FindSet() then begin
+            repeat
+                CustLedg.CalcFields("Remaining Amt. (LCY)");
+                Bucket2Balance := Bucket2Balance + CustLedg."Remaining Amt. (LCY)";
+            until CustLedg.Next() = 0;
+            exit(Bucket2Balance);
+        end;
+    end;
+
+    procedure GetOpenARBucket3(): Decimal
+    var
+        CustLedg: Record "Cust. Ledger Entry";
+        Bucket3Balance: Decimal;
+    begin
+        CustLedg.SetRange("Due Date", ARBucket3Start, ARBucket3End);
+        if CustLedg.FindSet() then begin
+            repeat
+                CustLedg.CalcFields("Remaining Amt. (LCY)");
+                Bucket3Balance := Bucket3Balance + CustLedg."Remaining Amt. (LCY)";
+            until CustLedg.Next() = 0;
+            exit(Bucket3Balance);
+        end;
+    end;
+
+    procedure GetOpenARBucket4(): Decimal
+    var
+        CustLedg: Record "Cust. Ledger Entry";
+        Bucket4Balance: Decimal;
+    begin
+        CustLedg.SetRange("Due Date", ARBucket4Start, ARBucket4End);
+        if CustLedg.FindSet() then begin
+            repeat
+                CustLedg.CalcFields("Remaining Amt. (LCY)");
+                Bucket4Balance := Bucket4Balance + CustLedg."Remaining Amt. (LCY)";
+            until CustLedg.Next() = 0;
+            exit(Bucket4Balance);
+        end;
     end;
     //////////////////////// Open Accounts Receivable - end ////////////////////////
 
@@ -1391,6 +1747,81 @@ page 51029 TlyExecutiveStatistics
         GLEntry.SetRange("G/L Account No.", APGLAcctStart, APGLAcctEnd);
         GLEntry.CalcSums(Amount);
         exit(GLEntry.Amount);
+    end;
+
+    procedure GetOpenAPCurrent(): Decimal
+    var
+        VendLedg: Record "Vendor Ledger Entry";
+        CurrentBalance: Decimal;
+    begin
+        VendLedg.SetRange("Due Date", ARCurrentStart, ARCurrentEnd);
+        if VendLedg.FindSet() then begin
+            repeat
+                VendLedg.CalcFields("Remaining Amt. (LCY)");
+                CurrentBalance := CurrentBalance + VendLedg."Remaining Amt. (LCY)";
+            until VendLedg.Next() = 0;
+            exit(CurrentBalance);
+        end;
+    end;
+
+    procedure GetOpenAPBucket1(): Decimal
+    var
+        VendLedg: Record "Vendor Ledger Entry";
+        Bucket1Balance: Decimal;
+    begin
+        VendLedg.SetRange("Due Date", ARBucket1Start, ARBucket1End);
+        if VendLedg.FindSet() then begin
+            repeat
+                VendLedg.CalcFields("Remaining Amt. (LCY)");
+                Bucket1Balance := Bucket1Balance + VendLedg."Remaining Amt. (LCY)";
+            until VendLedg.Next() = 0;
+            exit(Bucket1Balance);
+        end;
+    end;
+
+    procedure GetOpenAPBucket2(): Decimal
+    var
+        VendLedg: Record "Vendor Ledger Entry";
+        Bucket2Balance: Decimal;
+    begin
+        VendLedg.SetRange("Due Date", ARBucket2Start, ARBucket2End);
+        if VendLedg.FindSet() then begin
+            repeat
+                VendLedg.CalcFields("Remaining Amt. (LCY)");
+                Bucket2Balance := Bucket2Balance + VendLedg."Remaining Amt. (LCY)";
+            until VendLedg.Next() = 0;
+            exit(Bucket2Balance);
+        end;
+    end;
+
+    procedure GetOpenAPBucket3(): Decimal
+    var
+        VendLedg: Record "Vendor Ledger Entry";
+        Bucket3Balance: Decimal;
+    begin
+        VendLedg.SetRange("Due Date", ARBucket3Start, ARBucket3End);
+        if VendLedg.FindSet() then begin
+            repeat
+                VendLedg.CalcFields("Remaining Amt. (LCY)");
+                Bucket3Balance := Bucket3Balance + VendLedg."Remaining Amt. (LCY)";
+            until VendLedg.Next() = 0;
+            exit(Bucket3Balance);
+        end;
+    end;
+
+    procedure GetOpenAPBucket4(): Decimal
+    var
+        VendLedg: Record "Vendor Ledger Entry";
+        Bucket4Balance: Decimal;
+    begin
+        VendLedg.SetRange("Due Date", ARBucket4Start, ARBucket4End);
+        if VendLedg.FindSet() then begin
+            repeat
+                VendLedg.CalcFields("Remaining Amt. (LCY)");
+                Bucket4Balance := Bucket4Balance + VendLedg."Remaining Amt. (LCY)";
+            until VendLedg.Next() = 0;
+            exit(Bucket4Balance);
+        end;
     end;
     //////////////////////// Open Accounts Payable - end ////////////////////////
 }
